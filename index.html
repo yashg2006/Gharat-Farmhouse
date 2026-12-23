@@ -42,7 +42,7 @@ nav .links{display:flex;gap:20px}
 .lang button[aria-pressed=true]{background:#fff;color:var(--red)}
 @media(max-width:700px){nav .links{display:none}nav .book{display:none}}
 </style>
-<nav><div class="wrap"><b><img src="img/logo-small.jpg" alt="Gharat's Farmhouse logo" width="70" height="44"><span data-t="brand">Gharat Farmhouse</span></b><div class="links"><a href="#stay" data-t="navStay">The stay</a><a href="#photos" data-t="navPhotos">Photos</a><a href="#location" data-t="navLoc">Location</a></div><div class="lang" role="group" aria-label="Language / भाषा"><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-mr" aria-pressed="false">मराठी</button></div><a class="btn sun book" href="#book" style="min-height:40px" data-t="navBook">Book</a></div></nav>
+<nav><div class="wrap"><b><span data-t="brand">Gharat Farmhouse</span></b><div class="links"><a href="#stay" data-t="navStay">The stay</a><a href="#photos" data-t="navPhotos">Photos</a><a href="#location" data-t="navLoc">Location</a></div><div class="lang" role="group" aria-label="Language / भाषा"><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-mr" aria-pressed="false">मराठी</button></div><a class="btn sun book" href="#book" style="min-height:40px" data-t="navBook">Book</a></div></nav>
 
 <style>
 .hero{background:var(--redd);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(88vh,760px)}
@@ -60,7 +60,6 @@ nav .links{display:flex;gap:20px}
 </style>
 <header class="hero">
   <div class="txt">
-    <img class="logo" src="img/logo.jpg" alt="घरत फार्महाऊस – Gharat's Farmhouse logo" width="640" height="402">
     <h1 data-t="brand">Gharat Farmhouse</h1>
     <p data-t="heroP">A quiet family farmhouse in Khandale village, Alibag, Raigad. One private room, your own kitchen and hall, a lit garden for dinner, and green paddy fields all around.</p>
     <div class="price"><strong>₹1,000</strong><span data-t="perNight">per night, from</span></div>
@@ -68,6 +67,12 @@ nav .links{display:flex;gap:20px}
   </div>
   <figure><img src="img/terrace.jpg" alt="Garden dining tables under warm string lights among mango trees at night"></figure>
 </header>
+
+<style>
+.banner{background:var(--redd);padding:0 max(5vw,16px) clamp(28px,4vw,56px)}
+.banner img{width:100%;max-width:1100px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+</style>
+<section class="banner" aria-label="Gharat's Farmhouse banner"><img src="img/banner.jpg" alt="घरत फार्महाऊस – Gharat's Farmhouse banner: Paying Guest, Hostel, Guest House; Khandale village, Siddeshwar road, Taluka Alibag, Raigad; Prop. Yash Vijay Gharat, 9004858423 / 8108704345" width="1400" height="1050"></section>
 
 <style>
 #stay .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
