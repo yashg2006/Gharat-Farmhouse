@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gharat Farmhouse admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14100e);--ink:light-dark(#1d1512,#f3ece7);--soft:light-dark(#6b5d56,#bfb1a9);--red:#8f3420;--green:light-dark(#2f6b2a,#7fb86f);--sun:#f2b705;--card:light-dark(#f6f1ee,#211915);--line:light-dark(#e4dad4,#3a2e28)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font:700 20px Outfit,sans-serif;margin-right:auto}
+main{max-width:900px;margin:0 auto;padding:20px max(4vw,16px)}
+h1,h2{font-family:Outfit,sans-serif;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:600 16px Mukta,sans-serif;cursor:pointer;text-decoration:none}
+.sun{background:var(--sun);color:#1d1512}.go{background:var(--green);color:light-dark(#fff,#0f1a0d)}.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input{width:100%;min-height:48px;padding:10px 14px;font:16px Mukta,sans-serif;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.tabs button{border:2px solid var(--line);background:transparent;color:inherit;border-radius:999px;min-height:40px;padding:0 16px;font:600 15px Mukta,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border-radius:14px;padding:16px 18px;margin-bottom:14px;border-left:6px solid var(--line)}
+.card.pending{border-left-color:var(--sun)}.card.confirmed{border-left-color:var(--green)}.card.cancelled{opacity:.7}
+.card h3{margin:0 0 4px;font:700 19px Outfit,sans-serif;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tag{font:600 13px Mukta,sans-serif;padding:2px 10px;border-radius:999px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 18px;margin:8px 0}
+.grid span{color:var(--soft);font-size:14px;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msg{font-weight:600;margin:8px 0 0}.err{color:#c0392b}.ok{color:var(--green)}
+.soft{color:var(--soft)}
+.ask{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><b>Gharat Farmhouse · Admin</b><span id="who" class="soft" style="color:#f5e6df"></span><button class="btn ghost" id="out" hidden>Log out</button></header>
+<main>
+  <section id="login" hidden>
+    <h1>Admin login</h1>
+    <p class="soft">Enter the admin email. You'll get a login link by email; open it on this device.</p>
+    <label for="email"><b>Email</b></label>
+    <input id="email" type="email" autocomplete="email" value="9e23.yashgharat22@gmail.com">
+    <div class="row"><button class="btn sun" id="send">Send login link</button></div>
+    <p class="msg" id="lmsg"></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="tabs" role="group" aria-label="Filter bookings">
+      <button data-f="pending" aria-pressed="true">Waiting for payment check</button>
+      <button data-f="confirmed" aria-pressed="false">Confirmed</button>
+      <button data-f="cancelled" aria-pressed="false">Cancelled</button>
+      <button id="reload" aria-pressed="false">↻ Refresh</button>
+    </div>
+    <p class="soft" id="hint">Check the UTR in your UPI app first. Then press Confirm: the dates get blocked on the website, a PDF confirmation is made, and WhatsApp opens to the guest.</p>
+    <div id="list"><p class="soft">Loading…</p></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const SB_URL='https://qyucbtqdtzbglvuyphxj.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5dWNidHFkdHpiZ2x2dXlwaHhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMzExNjMsImV4cCI6MjExMzYwNzE2M30.2Nk47YO3qp0i0ZIpB6glYPei-NuikB6gbM_28FS1b4Y';
+const ADMIN='9e23.yashgharat22@gmail.com',HOST_PHONE='+91 90048 58423';
+const SB=window.supabase.createClient(SB_URL,SB_KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const nice=s=>parse(s).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const inr=n=>'Rs '+Number(n).toLocaleString('en-IN');
+let rows=[],filter='pending',asking=null;
+
+async function boot(){
+  const {data:{session}}=await SB.auth.getSession();
+  const email=session?.user?.email;
+  if(!session){$('login').hidden=false;$('app').hidden=true;$('out').hidden=true;$('who').textContent='';return}
+  $('who').textContent=email;$('out').hidden=false;
+  if(email!==ADMIN){$('login').hidden=false;$('app').hidden=true;$('lmsg').className='msg err';$('lmsg').textContent='This email is not the admin. Log out and use '+ADMIN+'.';return}
+  $('login').hidden=true;$('app').hidden=false;load();
+}
+$('send').addEventListener('click',async()=>{
+  const email=$('email').value.trim();$('lmsg').className='msg';$('lmsg').textContent='Sending…';
+  const {error}=await SB.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+  if(error){$('lmsg').className='msg err';$('lmsg').textContent='Could not send: '+error.message}
+  else{$('lmsg').className='msg ok';$('lmsg').textContent='Login link sent to '+email+'. Open it on this phone or computer.'}
+});
+$('out').addEventListener('click',async()=>{await SB.auth.signOut();boot()});
+SB.auth.onAuthStateChange(()=>boot());
+
+async function load(){
+  const {data,error}=await SB.from('bookings').select('*').order('check_in',{ascending:true});
+  if(error){$('list').innerHTML='<p class="msg err">Could not load bookings: '+esc(error.message)+'</p>';return}
+  rows=data;render();
+}
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));asking=null;render()}));
+$('reload').addEventListener('click',load);
+
+function render(){
+  const list=rows.filter(r=>r.status===filter);
+  const count=s=>rows.filter(r=>r.status===s).length;
+  document.querySelector('[data-f=pending]').textContent='Waiting for payment check ('+count('pending')+')';
+  document.querySelector('[data-f=confirmed]').textContent='Confirmed ('+count('confirmed')+')';
+  document.querySelector('[data-f=cancelled]').textContent='Cancelled ('+count('cancelled')+')';
+  if(!list.length){$('list').innerHTML='<p class="soft">No '+filter+' bookings.</p>';return}
+  $('list').innerHTML=list.map(r=>`<article class="card ${r.status}" data-id="${esc(r.id)}">
+    <h3>${esc(r.guest_name)} <span class="tag">${esc(r.ref)}</span> <span class="tag">${esc(r.status)}</span></h3>
+    <div class="grid">
+      <div><span>Dates</span>${esc(nice(r.check_in))} → ${esc(nice(r.check_out))}</div>
+      <div><span>Nights · guests</span>${esc(r.nights)} nights · ${esc(r.guests)} guests</div>
+      <div><span>Amount</span>${esc(inr(r.amount))}</div>
+      <div><span>UPI ref (UTR)</span>${esc(r.utr||'—')}</div>
+      <div><span>Mobile</span>${esc(r.phone)}</div>
+      <div><span>Arrival · language</span>${esc(r.arrival_time||'—')} · ${r.lang==='mr'?'Marathi':'English'}</div>
+    </div>
+    ${r.note?`<p class="soft">Note: ${esc(r.note)}</p>`:''}
+    <div class="row">${r.status==='pending'?`<button class="btn go" data-a="confirm">Payment received – Confirm</button><button class="btn ghost" data-a="cancel">Cancel</button>`:''}
+    ${r.status==='confirmed'?`<button class="btn sun" data-a="wa">Open WhatsApp chat</button><button class="btn go" data-a="pdf">Share / download PDF</button><button class="btn ghost" data-a="cancel">Cancel booking</button>`:''}
+    <a class="btn ghost" href="https://wa.me/91${esc(r.phone)}">Message guest</a></div>
+    ${asking===r.id?`<div class="ask"><b>Cancel ${esc(r.ref)}?</b> The dates will open again on the website. <div class="row"><button class="btn ghost" data-a="yes-cancel" style="border-color:#c0392b;color:#c0392b">Yes, cancel it</button><button class="btn ghost" data-a="no-cancel">Keep it</button></div></div>`:''}
+    <p class="msg" data-m></p>
+  </article>`).join('');
+}
+
+$('list').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const card=b.closest('.card'),r=rows.find(x=>x.id===card.dataset.id),m=card.querySelector('[data-m]'),a=b.dataset.a;
+  const say=(t,cls)=>{m.className='msg '+(cls||'');m.textContent=t};
+  if(a==='confirm'){
+    b.disabled=true;say('Confirming…');
+    const {data,error}=await SB.from('bookings').update({status:'confirmed',confirmed_at:new Date().toISOString()}).eq('id',r.id).eq('status','pending').select().single();
+    if(error){b.disabled=false;say(/no_overlap|exclusion|conflict/i.test(error.message)?'These dates clash with another confirmed booking. Cancel one of them first.':'Could not confirm: '+error.message,'err');return}
+    Object.assign(r,data);filter='confirmed';document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='confirmed'));render();
+    const c=document.querySelector(`[data-id="${r.id}"] [data-m]`);c.className='msg ok';c.textContent='Confirmed. Dates are now blocked. Step 1: Open WhatsApp chat. Step 2: Share / download PDF and attach it in that chat.';
+    openWa(r);return;
+  }
+  if(a==='wa')return openWa(r);
+  if(a==='pdf')return sharePdf(r,say);
+  if(a==='cancel'){asking=r.id;render();return}
+  if(a==='no-cancel'){asking=null;render();return}
+  if(a==='yes-cancel'){
+    const {data,error}=await SB.from('bookings').update({status:'cancelled'}).eq('id',r.id).select().single();
+    if(error){say('Could not cancel: '+error.message,'err');return}
+    Object.assign(r,data);asking=null;render();return;
+  }
+});
+
+function msgText(r){
+  const en=`Booking confirmed – Gharat Farmhouse\nRef: ${r.ref}\nName: ${r.guest_name}\nCheck-in: ${nice(r.check_in)}${r.arrival_time?' (arriving about '+r.arrival_time+')':''}\nCheck-out: ${nice(r.check_out)}\nNights: ${r.nights} · Guests: ${r.guests}\nAmount paid: ${inr(r.amount)} (UTR ${r.utr||'—'})\nAddress: Gharat Farmhouse, 1, Siddeshwar Road, Khandale, Alibag, Raigad 402209\nMap: https://maps.google.com/?q=18.6681146,72.9077847\nPlease carry a valid photo ID for every guest. Your confirmation PDF is attached.\nContact: ${HOST_PHONE}`;
+  const mr=`बुकिंग निश्चित झाले – घरत फार्महाऊस\nरेफरन्स: ${r.ref}\nचेक-इन: ${nice(r.check_in)}\nचेक-आउट: ${nice(r.check_out)}\nरात्री: ${r.nights} · पाहुणे: ${r.guests}\nभरलेली रक्कम: ₹${Number(r.amount).toLocaleString('en-IN')}\nकृपया प्रत्येक पाहुण्याचे फोटो ओळखपत्र सोबत आणा. पुष्टीकरण PDF सोबत पाठवले आहे.\n\n`;
+  return (r.lang==='mr'?mr:'')+en;
+}
+function openWa(r){location.href='https://wa.me/91'+r.phone+'?text='+encodeURIComponent(msgText(r))}
+
+function makePdf(r){
+  const {jsPDF}=window.jspdf;const d=new jsPDF({unit:'mm',format:'a4'});
+  const W=210;let y=0;
+  d.setFillColor(143,52,32);d.rect(0,0,W,34,'F');
+  d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(22);d.text('Gharat Farmhouse',18,17);
+  d.setFont('helvetica','normal');d.setFontSize(11);d.text('Khandale, Alibag, Raigad, Maharashtra 402209  ·  '+HOST_PHONE,18,26);
+  d.setTextColor(29,21,18);d.setFont('helvetica','bold');d.setFontSize(18);d.text('Booking confirmation',18,50);
+  d.setFillColor(47,107,42);d.roundedRect(W-64,42,46,11,3,3,'F');d.setTextColor(255,255,255);d.setFontSize(11);d.text('CONFIRMED',W-41,49.5,{align:'center'});
+  d.setTextColor(29,21,18);y=62;
+  const row=(k,v)=>{d.setFont('helvetica','bold');d.setFontSize(11);d.text(k,18,y);d.setFont('helvetica','normal');const lines=d.splitTextToSize(String(v),118);d.text(lines,74,y);y+=7*lines.length+1};
+  row('Booking reference',r.ref);
+  row('Guest name',r.guest_name);
+  row('Mobile','+91 '+r.phone);
+  row('Check-in',nice(r.check_in)+(r.arrival_time?'  (arriving about '+r.arrival_time+')':''));
+  row('Check-out',nice(r.check_out));
+  row('Nights / guests',r.nights+' nights  ·  '+r.guests+' guests');
+  row('Amount paid',inr(r.amount)+'  (Rs '+Number(r.rate).toLocaleString('en-IN')+' x '+r.nights+' nights)');
+  row('Payment',"UPI  ·  UTR "+(r.utr||'-'));
+  row('Confirmed on',new Date(r.confirmed_at||Date.now()).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}));
+  y+=3;d.setDrawColor(228,218,212);d.line(18,y,W-18,y);y+=9;
+  d.setFont('helvetica','bold');d.setFontSize(13);d.text('Getting there',18,y);y+=7;
+  row('Address','Gharat Farmhouse, 1, Siddeshwar Road, Khandale, Alibag, Raigad, Maharashtra 402209');
+  row('Map','https://maps.google.com/?q=18.6681146,72.9077847');
+  row('Host contact',HOST_PHONE+' (call or WhatsApp)');
+  y+=3;d.line(18,y,W-18,y);y+=9;
+  d.setFont('helvetica','bold');d.setFontSize(13);d.text('Please note',18,y);y+=7;
+  d.setFont('helvetica','normal');d.setFontSize(10.5);
+  ['Every guest must show a valid government photo ID at check-in (Aadhaar, PAN, driving licence, voter ID or passport).',
+   'Check-in and check-out times are flexible; please tell us your arrival time.',
+   'Cancellation: 7+ days before check-in - full refund; 3 to 6 days - 50% refund; less than 3 days or no-show - no refund.',
+   'No smoking indoors. Quiet hours after 10:00 PM. Guests are responsible for any damage to the property.'].forEach(t=>{const l=d.splitTextToSize('•  '+t,W-36);d.text(l,18,y);y+=5.5*l.length+1.5});
+  d.setFontSize(9);d.setTextColor(107,93,86);
+  d.text('Udyam: UDYAM-MH-27-0297336  ·  Registered under the Maharashtra Shops and Establishments Act',18,285);
+  return d;
+}
+async function sharePdf(r,say){
+  let d;try{d=makePdf(r)}catch(x){say('Could not make the PDF: '+x.message,'err');return}
+  const name='Gharat-Farmhouse-'+r.ref+'.pdf';
+  const file=new File([d.output('blob')],name,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:'Booking '+r.ref,text:'Booking confirmation '+r.ref});say('Shared. Pick the guest\'s WhatsApp chat if you haven\'t already.','ok');return}
+    catch(x){if(x.name==='AbortError')return}
+  }
+  d.save(name);say('PDF downloaded ('+name+'). Attach it in the guest\'s WhatsApp chat.','ok');
+}
+boot();
+}
+</script>
+</body>
+</html>

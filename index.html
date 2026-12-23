@@ -145,6 +145,7 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Muk
       <label for="gnote" data-t="lNote">Anything we should know? (optional)</label><textarea id="gnote" rows="2"></textarea>
       <div class="sum"><span id="nights">Choose your dates</span><strong id="total">₹0</strong></div>
       <p class="small" data-t="rateNote">₹1,000 per night. Rates can vary by season and group size; if your price differs, we'll tell you on WhatsApp before you pay.</p>
+      <p class="small" id="booked"></p>
       <p class="err" id="err" role="alert"></p>
       <button class="btn sun" type="submit" style="width:100%" data-t="cont">Continue to payment</button>
     </form>
@@ -169,7 +170,9 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Muk
         <p class="small" data-t="payHelp">"Pay with UPI app" works on a phone. On a computer, scan the QR code with any UPI app (GPay, PhonePe, Paytm, BHIM).</p>
         <label for="utr" data-t="lUtr">UPI reference (UTR) number, after paying</label>
         <input id="utr" inputmode="numeric" data-tp="phUtr" placeholder="12-digit number from your UPI app">
-        <div class="row"><a class="btn sun" id="wa" href="#" data-t="sendWa">Send booking on WhatsApp</a><button class="btn ghost" type="button" id="edit" data-t="change">Change dates</button></div>
+        <div class="row"><button class="btn sun" type="button" id="wa" data-t="sendWa">Send booking on WhatsApp</button><button class="btn ghost" type="button" id="edit" data-t="change">Change dates</button></div>
+        <p class="err" id="err2" role="alert"></p>
+        <p class="small" id="refline"></p>
         <p class="small" data-t="confirmNote">Your booking is confirmed only after we reply on WhatsApp.</p>
       </div>
     </div>
@@ -206,6 +209,7 @@ footer p{margin:4px 0}
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
 const RATE=1000, UPI='9e23.yashgharat22@oksbi', NAME='Gharat Farmhouse', WA='919004858423';
@@ -222,12 +226,15 @@ lCin:'चेक-इन तारीख',lCout:'चेक-आउट तारी�
 rateNote:'प्रति रात्र ₹1,000. हंगाम आणि पाहुण्यांच्या संख्येनुसार दर बदलू शकतात; तुमचा दर वेगळा असल्यास पैसे भरण्यापूर्वी आम्ही व्हॉट्सॲपवर कळवू.',cont:'पेमेंटकडे पुढे जा',
 howH:'बुकिंग कसे करायचे',s1:'तुमची चेक-इन आणि चेक-आउट तारीख निवडा. एकूण रक्कम आपोआप दिसेल.',s2:'एकूण रक्कम UPI ने भरा: QR कोड स्कॅन करा किंवा "UPI ॲपने पैसे भरा" वर टॅप करा.',s3:'"व्हॉट्सॲपवर बुकिंग पाठवा" वर टॅप करा आणि तुमचा UPI रेफरन्स (UTR) नंबर लिहा.',s4:'आम्ही व्हॉट्सॲपवर तुमचे बुकिंग निश्चित करतो, सहसा त्याच दिवशी.',
 qFirst:'आधी काही प्रश्न आहेत? कॉल किंवा व्हॉट्सॲप करा',payH:'भरायची रक्कम',upiLbl:'UPI आयडी',payApp:'UPI ॲपने पैसे भरा',copy:'UPI आयडी कॉपी करा',
-payHelp:'"UPI ॲपने पैसे भरा" फोनवर चालते. कॉम्प्युटरवर असल्यास कोणत्याही UPI ॲपने (GPay, PhonePe, Paytm, BHIM) QR कोड स्कॅन करा.',lUtr:'पैसे भरल्यानंतर UPI रेफरन्स (UTR) नंबर',phUtr:'UPI ॲपमधील १२ अंकी नंबर',sendWa:'व्हॉट्सॲपवर बुकिंग पाठवा',change:'तारखा बदला',confirmNote:'आम्ही व्हॉट्सॲपवर उत्तर दिल्यानंतरच तुमचे बुकिंग निश्चित होईल.',
+payHelp:'"UPI ॲपने पैसे भरा" फोनवर चालते. कॉम्प्युटरवर असल्यास कोणत्याही UPI ॲपने (GPay, PhonePe, Paytm, BHIM) QR कोड स्कॅन करा.',lUtr:'पैसे भरल्यानंतर UPI रेफरन्स (UTR) नंबर',phUtr:'UPI ॲपमधील १२ अंकी नंबर',sendWa:'व्हॉट्सॲपवर बुकिंग पाठवा',change:'तारखा बदला',bookedLbl:'आधीच बुक झालेल्या तारखा',confirmNote:'आम्ही व्हॉट्सॲपवर उत्तर दिल्यानंतरच तुमचे बुकिंग निश्चित होईल.',
 locH:'खांडाळे येथे आम्हाला शोधा',locP:'हे फार्महाऊस महाराष्ट्रातील कोकणात, रायगड जिल्ह्यातील अलिबाग तालुक्यातील खांडाळे गावात शेतांमध्ये आहे. निघण्यापूर्वी आम्हाला मेसेज करा, आम्ही तुम्हाला लाइव्ह लोकेशन पिन पाठवू.',
 addr:'घरत फार्महाऊस, १, सिद्धेश्वर रोड,<br>खांडाळे, अलिबाग, रायगड, महाराष्ट्र ४०२२०९',maps:'गूगल मॅप्समध्ये उघडा',pin:'लोकेशन पिन मागवा',
 fAddr:'खांडाळे, अलिबाग, रायगड ४०२२०९',fCall:'कॉल किंवा व्हॉट्सॲप',fUdyam:'नोंदणीकृत सूक्ष्म उद्योग (उद्यम): UDYAM-MH-27-0297336',fShop:'महाराष्ट्र दुकाने व आस्थापना कायद्यांतर्गत नोंदणीकृत'};
-const MSG={en:{choose:'Choose your dates',night:'night',nights:'nights',eDates:'Choose your check-in and check-out dates.',eOrder:'Check-out must be after check-in.',ePast:'Check-in can’t be in the past.',eName:'Add your name.',ePhone:'Add a 10-digit mobile number.',copied:'Copied',copyFail:'Copy manually',qrFail:'QR code could not load. Use the UPI ID below.'},
-mr:{choose:'तुमच्या तारखा निवडा',night:'रात्र',nights:'रात्री',eDates:'चेक-इन आणि चेक-आउट तारखा निवडा.',eOrder:'चेक-आउट तारीख चेक-इन नंतरची असावी.',ePast:'चेक-इन तारीख आधीची असू शकत नाही.',eName:'तुमचे नाव लिहा.',ePhone:'१० अंकी मोबाइल नंबर लिहा.',copied:'कॉपी झाले',copyFail:'हाताने कॉपी करा',qrFail:'QR कोड लोड झाला नाही. खालील UPI आयडी वापरा.'}};
+const MSG={en:{choose:'Choose your dates',night:'night',nights:'nights',eDates:'Choose your check-in and check-out dates.',eOrder:'Check-out must be after check-in.',ePast:'Check-in can’t be in the past.',eName:'Add your name.',ePhone:'Add a 10-digit mobile number.',copied:'Copied',copyFail:'Copy manually',qrFail:'QR code could not load. Use the UPI ID below.',taken:'Sorry, some of these dates are already booked. Please choose other dates.',booked:'Already booked',needUtr:'Please enter the UPI reference (UTR) number after paying.',saving:'Saving your booking…',saveFail:'Could not save your booking. Check your internet and try again, or WhatsApp us.',ref:'Your booking reference:'},
+mr:{choose:'तुमच्या तारखा निवडा',night:'रात्र',nights:'रात्री',eDates:'चेक-इन आणि चेक-आउट तारखा निवडा.',eOrder:'चेक-आउट तारीख चेक-इन नंतरची असावी.',ePast:'चेक-इन तारीख आधीची असू शकत नाही.',eName:'तुमचे नाव लिहा.',ePhone:'१० अंकी मोबाइल नंबर लिहा.',copied:'कॉपी झाले',copyFail:'हाताने कॉपी करा',qrFail:'QR कोड लोड झाला नाही. खालील UPI आयडी वापरा.',taken:'माफ करा, यातील काही तारखा आधीच बुक झाल्या आहेत. कृपया दुसऱ्या तारखा निवडा.',booked:'आधीच बुक झालेल्या तारखा',needUtr:'पैसे भरल्यानंतर UPI रेफरन्स (UTR) नंबर लिहा.',saving:'तुमचे बुकिंग सेव्ह होत आहे…',saveFail:'बुकिंग सेव्ह झाले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा, किंवा आम्हाला व्हॉट्सॲप करा.',ref:'तुमचा बुकिंग रेफरन्स:'}};
+const SB_URL='https://qyucbtqdtzbglvuyphxj.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5dWNidHFkdHpiZ2x2dXlwaHhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMzExNjMsImV4cCI6MjExMzYwNzE2M30.2Nk47YO3qp0i0ZIpB6glYPei-NuikB6gbM_28FS1b4Y';
+let SB=null;try{SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}})}catch(x){}
+let RANGES=[];
 const $=id=>document.getElementById(id);
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>{EN[e.dataset.t]??=e.innerHTML});document.querySelectorAll('[data-tp]').forEach(e=>{EN[e.dataset.tp]??=e.placeholder});
 let lang='en';
@@ -236,7 +243,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;const D=l=='mr'?MR:EN
   document.querySelectorAll('[data-tp]').forEach(e=>{const v=D[e.dataset.tp];if(v!=null)e.placeholder=v});
   $('lang-en').setAttribute('aria-pressed',l=='en');$('lang-mr').setAttribute('aria-pressed',l=='mr');
   try{localStorage.setItem('gf-lang',l)}catch(x){}
-  update();if(!$('pay').hidden)$('payamt').textContent=inr(nights()*RATE);}
+  update();showRanges();if(!$('pay').hidden)$('payamt').textContent=inr(nights()*RATE);}
 $('lang-en').addEventListener('click',()=>setLang('en'));$('lang-mr').addEventListener('click',()=>setLang('mr'));
 const pad=n=>String(n).padStart(2,'0');
 const local=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -254,17 +261,22 @@ function update(){
 }
 ['cin','cout'].forEach(i=>$(i).addEventListener('change',update));
 function upiLink(amt,note){return 'upi://pay?pa='+encodeURIComponent(UPI)+'&pn='+encodeURIComponent(NAME)+'&am='+amt+'.00&cu=INR&tn='+encodeURIComponent(note)}
-function waLink(){
+function waLink(ref){
   const n=nights(),amt=n*RATE;
-  const msg=['New booking request – Gharat Farmhouse','Name: '+$('gname').value.trim(),'Mobile: '+$('gphone').value.trim(),'Check-in: '+nice($('cin').value)+($('arrive').value?' (arriving about '+$('arrive').value+')':''),'Check-out: '+nice($('cout').value),'Nights: '+n,'Guests: '+$('guests').value,'Amount paid: '+inr(amt),'UPI reference (UTR): '+($('utr').value.trim()||'—'),'Language: '+(lang=='mr'?'Marathi':'English'),$('gnote').value.trim()?'Note: '+$('gnote').value.trim():''].filter(Boolean).join('\n');
+  const msg=['New booking request – Gharat Farmhouse','Booking ref: '+(ref||'—'),'Name: '+$('gname').value.trim(),'Mobile: '+$('gphone').value.trim(),'Check-in: '+nice($('cin').value)+($('arrive').value?' (arriving about '+$('arrive').value+')':''),'Check-out: '+nice($('cout').value),'Nights: '+n,'Guests: '+$('guests').value,'Amount paid: '+inr(amt),'UPI reference (UTR): '+($('utr').value.trim()||'—'),'Language: '+(lang=='mr'?'Marathi':'English'),$('gnote').value.trim()?'Note: '+$('gnote').value.trim():''].filter(Boolean).join('\n');
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 }
+const overlaps=()=>{const a=$('cin').value,b=$('cout').value;if(!a||!b)return false;return RANGES.some(r=>a<r.check_out&&r.check_in<b)};
+const fmtR=r=>{const o=parse(r.check_out);o.setDate(o.getDate()-1);return nice(r.check_in)+' – '+nice(local(o))};
+function showRanges(){$('booked').textContent=RANGES.length?MSG[lang].booked+': '+RANGES.map(fmtR).join(' · '):''}
+async function loadRanges(){if(!SB)return;try{const {data,error}=await SB.rpc('booked_ranges');if(!error&&data){RANGES=data;showRanges();update()}}catch(x){}}
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const M=MSG[lang],n=nights(),err=[];
   if(!$('cin').value||!$('cout').value)err.push(M.eDates);
   else if(n<1)err.push(M.eOrder);
   else if(parse($('cin').value)<parse(local(today)))err.push(M.ePast);
+  else if(overlaps())err.push(M.taken);
   if(!$('gname').value.trim())err.push(M.eName);
   if(!/^\+?[0-9 ]{10,14}$/.test($('gphone').value.trim()))err.push(M.ePhone);
   $('err').textContent=err.join(' ');
@@ -273,11 +285,27 @@ $('form').addEventListener('submit',e=>{
   $('payamt').textContent=inr(amt);$('upilink').href=link;
   $('qr').innerHTML='';
   try{new QRCode($('qr'),{text:link,width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}catch(x){$('qr').textContent=M.qrFail}
-  $('wa').href=waLink();
+  $('err2').textContent='';$('refline').textContent='';
   $('how').hidden=true;$('pay').hidden=false;
   $('pay').scrollIntoView({behavior:'smooth',block:'start'});
 });
-['utr','gname','gphone','gnote','guests','arrive'].forEach(i=>$(i).addEventListener('input',()=>{$('wa').href=waLink()}));
+let savedRef=null,savedKey='';
+$('wa').addEventListener('click',async()=>{
+  const M=MSG[lang];$('err2').textContent='';
+  if($('utr').value.trim().length<6){$('err2').textContent=M.needUtr;$('utr').focus();return}
+  const key=[$('cin').value,$('cout').value,$('gname').value,$('gphone').value,$('utr').value].join('|');
+  if(!savedRef||savedKey!==key){
+    if(!SB){$('err2').textContent=M.saveFail;return}
+    $('wa').disabled=true;$('refline').textContent=M.saving;
+    try{
+      const {data,error}=await SB.rpc('create_booking',{p_name:$('gname').value.trim(),p_phone:$('gphone').value.trim(),p_guests:+$('guests').value,p_check_in:$('cin').value,p_check_out:$('cout').value,p_arrival:$('arrive').value,p_utr:$('utr').value.trim(),p_note:$('gnote').value.trim(),p_lang:lang});
+      if(error)throw error;savedRef=data;savedKey=key;
+    }catch(x){$('wa').disabled=false;$('refline').textContent='';$('err2').textContent=/dates_taken/.test(x&&x.message||'')?M.taken:M.saveFail;if(/dates_taken/.test(x&&x.message||''))loadRanges();return}
+    $('wa').disabled=false;
+  }
+  $('refline').textContent=M.ref+' '+savedRef;
+  location.href=waLink(savedRef);
+});
 $('edit').addEventListener('click',()=>{$('pay').hidden=true;$('how').hidden=false;$('form').scrollIntoView({behavior:'smooth'})});
 $('copy').addEventListener('click',async()=>{const M=MSG[lang];try{await navigator.clipboard.writeText(UPI);$('copy').textContent=M.copied}catch(x){$('copy').textContent=M.copyFail}setTimeout(()=>{$('copy').textContent=lang=='mr'?MR.copy:EN.copy},2000)});
 const rail=$('rail'),step=d=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:'smooth'});
@@ -285,6 +313,7 @@ $('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('cli
 rail.addEventListener('keydown',e=>{if(e.key=='ArrowRight')step(1);if(e.key=='ArrowLeft')step(-1)});
 let saved='en';try{saved=localStorage.getItem('gf-lang')||'en'}catch(x){}
 setLang(saved=='mr'?'mr':'en');
+loadRanges();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
