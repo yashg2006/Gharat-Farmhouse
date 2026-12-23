@@ -6,22 +6,23 @@
 <title>Gharat Farmhouse</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14100e);--ink:light-dark(#1d1512,#f3ece7);--soft:light-dark(#6b5d56,#bfb1a9);--red:#8f3420;--redd:light-dark(#8f3420,#5e2214);--green:light-dark(#2f6b2a,#7fb86f);--sun:#f2b705;--card:light-dark(#f6f1ee,#211915);--line:light-dark(#e4dad4,#3a2e28)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1,h2,h3{font-family:Outfit,Mukta,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+:lang(mr) h1,:lang(mr) h2,:lang(mr) h3{font-family:Mukta,sans-serif;font-weight:700}
 h2{font-size:clamp(30px,4vw,44px)}
 img{max-width:100%;display:block}
 a{color:inherit}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 17px Mukta,sans-serif;cursor:pointer;text-decoration:none}
-.btn.sun{background:var(--sun);color:#1d1512}.btn.ghost{background:transparent;border:2px solid currentColor}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 17px Mukta,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.btn.sun{background:var(--sun);color:#1d1512}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -29,20 +30,23 @@ a{color:inherit}
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--redd);color:#fff}
-nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;padding-inline:max(5vw,16px);max-width:none}
-nav b{font:700 21px Outfit,sans-serif;margin-right:auto}
+nav .wrap{display:flex;align-items:center;gap:14px;min-height:60px;padding-inline:max(5vw,16px);max-width:none}
+nav b{font:700 21px Outfit,Mukta,sans-serif;margin-right:auto}
 nav a{text-decoration:none;font-weight:600}
 nav .links{display:flex;gap:20px}
-@media(max-width:640px){nav .links{display:none}}
+.lang{display:flex;border:2px solid #fff;border-radius:999px;overflow:hidden}
+.lang button{background:transparent;color:#fff;border:0;font:600 15px Mukta,sans-serif;padding:6px 12px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--red)}
+@media(max-width:700px){nav .links{display:none}nav .book{display:none}}
 </style>
-<nav><div class="wrap"><b>Gharat Farmhouse</b><div class="links"><a href="#stay">The stay</a><a href="#photos">Photos</a><a href="#location">Location</a></div><a class="btn sun" href="#book" style="min-height:40px">Book</a></div></nav>
+<nav><div class="wrap"><b data-t="brand">Gharat Farmhouse</b><div class="links"><a href="#stay" data-t="navStay">The stay</a><a href="#photos" data-t="navPhotos">Photos</a><a href="#location" data-t="navLoc">Location</a></div><div class="lang" role="group" aria-label="Language / भाषा"><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-mr" aria-pressed="false">मराठी</button></div><a class="btn sun book" href="#book" style="min-height:40px" data-t="navBook">Book</a></div></nav>
 
 <style>
 .hero{background:var(--redd);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(88vh,760px)}
 .hero .txt{padding:clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px}
 .hero h1{font-size:clamp(40px,6vw,64px)}
 .hero p{font-size:19px;max-width:32em;margin:0;color:#f5e6df}
-.price{display:flex;align-items:baseline;gap:10px;font-family:Outfit,sans-serif}
+.price{display:flex;align-items:baseline;gap:10px;font-family:Outfit,Mukta,sans-serif;flex-wrap:wrap}
 .price strong{font-size:44px;color:var(--sun)}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px}
 .hero figure{margin:0;position:relative}
@@ -52,12 +56,12 @@ nav .links{display:flex;gap:20px}
 </style>
 <header class="hero">
   <div class="txt">
-    <h1>Gharat Farmhouse</h1>
-    <p>A quiet family farmhouse in Khandale village, Alibag, Raigad. One private room, your own kitchen and hall, a lit garden terrace for dinner, and green paddy fields all around.</p>
-    <div class="price"><strong>₹1,500</strong><span>per night, from</span></div>
-    <div class="acts"><a class="btn sun" href="#book">Check dates and book</a><a class="btn ghost" href="https://wa.me/918591486497">WhatsApp us</a></div>
+    <h1 data-t="brand">Gharat Farmhouse</h1>
+    <p data-t="heroP">A quiet family farmhouse in Khandale village, Alibag, Raigad. One private room, your own kitchen and hall, a lit garden for dinner, and green paddy fields all around.</p>
+    <div class="price"><strong>₹1,000</strong><span data-t="perNight">per night, from</span></div>
+    <div class="acts"><a class="btn sun" href="#book" data-t="heroBook">Check dates and book</a><a class="btn ghost" href="https://wa.me/919004858423" data-t="heroWa">WhatsApp us</a></div>
   </div>
-  <figure><img src="img/terrace.jpg" alt="Garden terrace with dining tables under warm string lights among mango trees at night"><figcaption>The garden terrace after dark</figcaption></figure>
+  <figure><img src="img/terrace.jpg" alt="Garden dining tables under warm string lights among mango trees at night"></figure>
 </header>
 
 <style>
@@ -72,14 +76,14 @@ nav .links{display:flex;gap:20px}
 @media(max-width:820px){#stay .grid{grid-template-columns:1fr}}
 </style>
 <section class="band" id="stay"><div class="wrap">
-  <h2>The whole place is yours</h2>
-  <p class="lead">Gharat Farmhouse is set up for one booking at a time: a couple, a small family or friends get the room, kitchen and hall to themselves. Check-in and check-out times are flexible, so tell us when you'll arrive.</p>
+  <h2 data-t="stayH">The whole place is yours</h2>
+  <p class="lead" data-t="stayP">Gharat Farmhouse is set up for one booking at a time: a couple, a small family or friends get the room, kitchen and hall to themselves. Check-in and check-out times are flexible, so tell us when you'll arrive.</p>
   <div class="grid">
-    <article><img src="img/bedroom.jpg" alt="Bedroom with two single beds, air conditioner, ceiling fan and a massage chair"><div><h3>The room</h3><p>Two single beds, air conditioning, ceiling fan and a massage chair.</p></div></article>
-    <article><img src="img/kitchen.jpg" alt="Bright kitchen with yellow cabinets, gas stove, sink and window"><div><h3>The kitchen</h3><p>Cook your own meals: gas stove, sink, counter space and storage.</p></div></article>
-    <article><img src="img/bathroom.jpg" alt="Marble-tiled bathroom with shower and wall-hung toilet"><div><h3>The bathroom</h3><p>Attached, marble-tiled bathroom with a hand shower.</p></div></article>
+    <article><img src="img/bedroom.jpg" alt="Bedroom with two single beds, air conditioner, ceiling fan and a massage chair"><div><h3 data-t="roomH">The room</h3><p data-t="roomP">Two single beds, air conditioning, ceiling fan and a massage chair.</p></div></article>
+    <article><img src="img/kitchen.jpg" alt="Bright kitchen with yellow cabinets, gas stove, sink and window"><div><h3 data-t="kitH">The kitchen</h3><p data-t="kitP">Cook your own meals: gas stove, sink, counter space and storage.</p></div></article>
+    <article><img src="img/bathroom.jpg" alt="Marble-tiled bathroom with shower and wall-hung toilet"><div><h3 data-t="bathH">The bathroom</h3><p data-t="bathP">Attached, marble-tiled bathroom with a hand shower.</p></div></article>
   </div>
-  <ul class="feats"><li>Air-conditioned room</li><li>Private kitchen</li><li>Hall</li><li>Garden dining terrace</li><li>Paddy-field views</li><li>Open courtyard</li><li>Flexible check-in and check-out</li></ul>
+  <ul class="feats"><li data-t="f1">Air-conditioned room</li><li data-t="f2">Private kitchen</li><li data-t="f3">Hall</li><li data-t="f4">Garden dining</li><li data-t="f5">Paddy-field views</li><li data-t="f6">Open courtyard</li><li data-t="f7">Flexible check-in and check-out</li></ul>
 </div></section>
 
 <style>
@@ -93,14 +97,14 @@ nav .links{display:flex;gap:20px}
 #photos .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
 </style>
 <section class="band" id="photos"><div class="wrap">
-  <div class="head"><h2>Photos</h2><div class="ctl"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div></div>
+  <div class="head"><h2 data-t="navPhotos">Photos</h2><div class="ctl"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div></div>
   <div class="rail" id="rail" tabindex="0">
-    <figure><img src="img/terrace.jpg" alt="Garden terrace dining at night" loading="lazy"><figcaption>Garden terrace</figcaption></figure>
-    <figure><img src="img/fields.jpg" alt="Green paddy fields under trees" loading="lazy"><figcaption>Paddy fields next door</figcaption></figure>
-    <figure><img src="img/courtyard.jpg" alt="Farmhouse front with tiled courtyard and palm tree" loading="lazy"><figcaption>Front courtyard</figcaption></figure>
-    <figure><img src="img/bedroom.jpg" alt="Bedroom with two single beds" loading="lazy"><figcaption>The room</figcaption></figure>
-    <figure><img src="img/kitchen.jpg" alt="Kitchen with yellow cabinets" loading="lazy"><figcaption>Kitchen</figcaption></figure>
-    <figure><img src="img/bathroom.jpg" alt="Marble bathroom" loading="lazy"><figcaption>Bathroom</figcaption></figure>
+    <figure><img src="img/terrace.jpg" alt="Garden dining at night" loading="lazy"><figcaption data-t="capTerrace">Garden dining</figcaption></figure>
+    <figure><img src="img/fields.jpg" alt="Green paddy fields under trees" loading="lazy"><figcaption data-t="capFields">Paddy fields next door</figcaption></figure>
+    <figure><img src="img/courtyard.jpg" alt="Farmhouse front with tiled courtyard and palm tree" loading="lazy"><figcaption data-t="capCourt">Front courtyard</figcaption></figure>
+    <figure><img src="img/bedroom.jpg" alt="Bedroom with two single beds" loading="lazy"><figcaption data-t="roomH">The room</figcaption></figure>
+    <figure><img src="img/kitchen.jpg" alt="Kitchen with yellow cabinets" loading="lazy"><figcaption data-t="capKit">Kitchen</figcaption></figure>
+    <figure><img src="img/bathroom.jpg" alt="Marble bathroom" loading="lazy"><figcaption data-t="capBath">Bathroom</figcaption></figure>
   </div>
 </div></section>
 
@@ -110,15 +114,13 @@ nav .links{display:flex;gap:20px}
 label{display:block;font-weight:600;margin:14px 0 6px}
 input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Mukta,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--line);margin-top:20px;padding-top:16px}
-.sum strong{font:700 36px Outfit,sans-serif;color:var(--red)}
-:root[data-theme=dark] .sum strong{color:var(--sun)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sum strong{color:var(--sun)}}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--line);margin-top:20px;padding-top:16px;gap:12px}
+.sum strong{font:700 36px Outfit,sans-serif;color:light-dark(var(--red),var(--sun))}
 .err{color:#c0392b;font-weight:600;min-height:1.6em;margin:8px 0 0}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{counter-increment:s;padding-left:44px;position:relative;margin-bottom:14px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--green);color:light-dark(#fff,#0f1a0d);display:grid;place-items:center;font-weight:700}
-#pay[hidden]{display:none}
+#pay[hidden],#how[hidden]{display:none}
 #qr{background:#fff;padding:12px;border-radius:12px;width:max-content;margin:8px 0 14px}
 .upi{font-weight:600;word-break:break-all}
 .small{font-size:15px;color:var(--soft)}
@@ -126,49 +128,49 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Muk
 @media(max-width:820px){#book .grid{grid-template-columns:1fr}}
 </style>
 <section class="band" id="book"><div class="wrap">
-  <h2>Book and pay</h2>
-  <p class="lead">Choose your dates, pay by UPI, then send us your booking on WhatsApp with the payment reference. We confirm your stay on WhatsApp.</p>
+  <h2 data-t="bookH">Book and pay</h2>
+  <p class="lead" data-t="bookP">Choose your dates, pay by UPI, then send us your booking on WhatsApp with the payment reference. We confirm your stay on WhatsApp.</p>
   <div class="grid">
     <form class="panel" id="form" novalidate>
       <div class="two">
-        <div><label for="cin">Check-in date</label><input type="date" id="cin" required></div>
-        <div><label for="cout">Check-out date</label><input type="date" id="cout" required></div>
+        <div><label for="cin" data-t="lCin">Check-in date</label><input type="date" id="cin" required></div>
+        <div><label for="cout" data-t="lCout">Check-out date</label><input type="date" id="cout" required></div>
       </div>
       <div class="two">
-        <div><label for="guests">Guests</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-        <div><label for="arrive">Arrival time</label><input type="time" id="arrive" value="12:00"></div>
+        <div><label for="guests" data-t="lGuests">Guests</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div><label for="arrive" data-t="lArrive">Arrival time</label><input type="time" id="arrive" value="12:00"></div>
       </div>
-      <label for="gname">Your name</label><input id="gname" autocomplete="name" required>
-      <label for="gphone">Mobile number</label><input id="gphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" required>
-      <label for="gnote">Anything we should know? (optional)</label><textarea id="gnote" rows="2"></textarea>
+      <label for="gname" data-t="lName">Your name</label><input id="gname" autocomplete="name" required>
+      <label for="gphone" data-t="lPhone">Mobile number</label><input id="gphone" type="tel" inputmode="tel" autocomplete="tel" data-tp="phPhone" placeholder="10-digit mobile" required>
+      <label for="gnote" data-t="lNote">Anything we should know? (optional)</label><textarea id="gnote" rows="2"></textarea>
       <div class="sum"><span id="nights">Choose your dates</span><strong id="total">₹0</strong></div>
-      <p class="small">₹1,500 per night. Rates can vary by season and group size; if your price differs, we'll tell you on WhatsApp before you pay.</p>
+      <p class="small" data-t="rateNote">₹1,000 per night. Rates can vary by season and group size; if your price differs, we'll tell you on WhatsApp before you pay.</p>
       <p class="err" id="err" role="alert"></p>
-      <button class="btn sun" type="submit" style="width:100%">Continue to payment</button>
+      <button class="btn sun" type="submit" style="width:100%" data-t="cont">Continue to payment</button>
     </form>
 
     <div class="panel">
       <div id="how">
-        <h3>How booking works</h3>
+        <h3 data-t="howH">How booking works</h3>
         <ol class="steps">
-          <li>Pick your check-in and check-out dates. The total is worked out for you.</li>
-          <li>Pay the total by UPI: scan the QR code or tap "Pay with UPI app".</li>
-          <li>Tap "Send booking on WhatsApp" and add your UPI reference (UTR) number.</li>
-          <li>We confirm your stay on WhatsApp, usually the same day.</li>
+          <li data-t="s1">Pick your check-in and check-out dates. The total is worked out for you.</li>
+          <li data-t="s2">Pay the total by UPI: scan the QR code or tap "Pay with UPI app".</li>
+          <li data-t="s3">Tap "Send booking on WhatsApp" and add your UPI reference (UTR) number.</li>
+          <li data-t="s4">We confirm your stay on WhatsApp, usually the same day.</li>
         </ol>
-        <p class="small">Questions first? Call or WhatsApp <b>+91 85914 86497</b>.</p>
+        <p class="small"><span data-t="qFirst">Questions first? Call or WhatsApp</span> <b>+91 90048 58423</b></p>
       </div>
       <div id="pay" hidden>
-        <h3>Pay <span id="payamt"></span></h3>
+        <h3><span data-t="payH">Pay</span> <span id="payamt"></span></h3>
         <div id="qr" aria-label="UPI payment QR code"></div>
-        <p class="small">UPI ID</p>
-        <p class="upi" id="upiid">9e23.yashgharat@oksbi</p>
-        <div class="row"><a class="btn sun" id="upilink" href="#">Pay with UPI app</a><button class="btn ghost" type="button" id="copy">Copy UPI ID</button></div>
-        <p class="small">"Pay with UPI app" works on a phone. On a computer, scan the QR code with any UPI app (GPay, PhonePe, Paytm, BHIM).</p>
-        <label for="utr">UPI reference (UTR) number, after paying</label>
-        <input id="utr" inputmode="numeric" placeholder="12-digit number from your UPI app">
-        <div class="row"><a class="btn sun" id="wa" href="#">Send booking on WhatsApp</a><button class="btn ghost" type="button" id="edit">Change dates</button></div>
-        <p class="small">Your booking is confirmed only after we reply on WhatsApp.</p>
+        <p class="small" data-t="upiLbl">UPI ID</p>
+        <p class="upi" id="upiid">9e23.yashgharat22@oksbi</p>
+        <div class="row"><a class="btn sun" id="upilink" href="#" data-t="payApp">Pay with UPI app</a><button class="btn ghost" type="button" id="copy" data-t="copy">Copy UPI ID</button></div>
+        <p class="small" data-t="payHelp">"Pay with UPI app" works on a phone. On a computer, scan the QR code with any UPI app (GPay, PhonePe, Paytm, BHIM).</p>
+        <label for="utr" data-t="lUtr">UPI reference (UTR) number, after paying</label>
+        <input id="utr" inputmode="numeric" data-tp="phUtr" placeholder="12-digit number from your UPI app">
+        <div class="row"><a class="btn sun" id="wa" href="#" data-t="sendWa">Send booking on WhatsApp</a><button class="btn ghost" type="button" id="edit" data-t="change">Change dates</button></div>
+        <p class="small" data-t="confirmNote">Your booking is confirmed only after we reply on WhatsApp.</p>
       </div>
     </div>
   </div>
@@ -184,10 +186,10 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Muk
 </style>
 <section class="band" id="location"><div class="wrap grid">
   <div>
-    <h2>Find us in Khandale</h2>
-    <p>The farmhouse sits among fields in Khandale village, in Alibag taluka of Raigad district, on the Konkan side of Maharashtra. Message us before you set out and we'll send you a live location pin.</p>
-    <address>Gharat Farmhouse, 1, Siddeshwar Road,<br>Khandale, Alibag, Raigad, Maharashtra 402209</address>
-    <div class="row"><a class="btn sun" href="https://www.google.com/maps/search/?api=1&query=Khandale%2C%20Alibag%2C%20Raigad%20402209">Open in Google Maps</a><a class="btn ghost" href="https://wa.me/918591486497?text=Hi%2C%20please%20send%20the%20location%20of%20Gharat%20Farmhouse">Ask for location pin</a></div>
+    <h2 data-t="locH">Find us in Khandale</h2>
+    <p data-t="locP">The farmhouse sits among fields in Khandale village, in Alibag taluka of Raigad district, on the Konkan side of Maharashtra. Message us before you set out and we'll send you a live location pin.</p>
+    <address data-t="addr">Gharat Farmhouse, 1, Siddeshwar Road,<br>Khandale, Alibag, Raigad, Maharashtra 402209</address>
+    <div class="row"><a class="btn sun" href="https://www.google.com/maps/search/?api=1&query=18.6681146%2C72.9077847" data-t="maps">Open in Google Maps</a><a class="btn ghost" href="https://wa.me/919004858423?text=Hi%2C%20please%20send%20the%20location%20of%20Gharat%20Farmhouse" data-t="pin">Ask for location pin</a></div>
   </div>
   <img src="img/fields.jpg" alt="Paddy fields beside the farmhouse" loading="lazy">
 </div></section>
@@ -195,19 +197,47 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Muk
 <style>
 footer{background:#14100e;color:#d9cdc6;padding:32px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
-footer b{color:#fff;font:700 20px Outfit,sans-serif}
+footer b{color:#fff;font:700 20px Outfit,Mukta,sans-serif}
 footer p{margin:4px 0}
 </style>
 <footer><div class="wrap">
-  <div><b>Gharat Farmhouse</b><p>Khandale, Alibag, Raigad 402209</p><p>Call or WhatsApp +91 85914 86497</p><p>9e23.yashgharat22@gmail.com</p></div>
-  <div><p>Registered micro enterprise (Udyam): UDYAM-MH-27-0297336</p><p>Registered under the Maharashtra Shops and Establishments Act</p></div>
+  <div><b data-t="brand">Gharat Farmhouse</b><p data-t="fAddr">Khandale, Alibag, Raigad 402209</p><p><span data-t="fCall">Call or WhatsApp</span> +91 90048 58423</p><p>9e23.yashgharat22@gmail.com</p></div>
+  <div><p data-t="fUdyam">Registered micro enterprise (Udyam): UDYAM-MH-27-0297336</p><p data-t="fShop">Registered under the Maharashtra Shops and Establishments Act</p></div>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
-const RATE=1500, UPI='9e23.yashgharat@oksbi', NAME='Gharat Farmhouse', WA='918591486497';
+const RATE=1000, UPI='9e23.yashgharat22@oksbi', NAME='Gharat Farmhouse', WA='919004858423';
+const MR={
+brand:'घरत फार्महाऊस',navStay:'निवास',navPhotos:'फोटो',navLoc:'पत्ता',navBook:'बुक करा',
+heroP:'खांडाळे गाव, अलिबाग, रायगड येथील शांत, कौटुंबिक फार्महाऊस. एक खाजगी खोली, तुमचे स्वतःचे स्वयंपाकघर आणि हॉल, रात्रीच्या जेवणासाठी दिव्यांनी सजलेली बाग आणि चारही बाजूंनी हिरवीगार भातशेती.',
+perNight:'प्रति रात्र, पासून',heroBook:'तारखा तपासा आणि बुक करा',heroWa:'व्हॉट्सॲपवर संपर्क करा',capTerraceNight:'रात्रीची बागेतील टेरेस',
+stayH:'संपूर्ण जागा फक्त तुमची',stayP:'घरत फार्महाऊसमध्ये एका वेळी एकच बुकिंग घेतले जाते: जोडपे, छोटे कुटुंब किंवा मित्रमंडळींना खोली, स्वयंपाकघर आणि हॉल पूर्णपणे स्वतःसाठी मिळतात. चेक-इन आणि चेक-आउटची वेळ लवचिक आहे, त्यामुळे तुम्ही कधी पोहोचणार ते आम्हाला कळवा.',
+roomH:'खोली',roomP:'दोन सिंगल बेड, एअर कंडिशनर, सीलिंग फॅन आणि मसाज चेअर.',kitH:'स्वयंपाकघर',kitP:'स्वतःचे जेवण बनवा: गॅस शेगडी, सिंक, ओटा आणि साठवणीची जागा.',bathH:'बाथरूम',bathP:'खोलीला जोडलेले, मार्बल टाइल्सचे बाथरूम, हँड शॉवरसह.',
+f1:'एसी खोली',f2:'खाजगी स्वयंपाकघर',f3:'हॉल',f4:'बागेत जेवणाची सोय',f5:'भातशेतीचे दृश्य',f6:'मोकळे अंगण',f7:'लवचिक चेक-इन व चेक-आउट',
+capTerrace:'बागेत जेवण',capFields:'शेजारील भातशेती',capCourt:'समोरचे अंगण',capKit:'स्वयंपाकघर',capBath:'बाथरूम',
+bookH:'बुक करा आणि पैसे भरा',bookP:'तुमच्या तारखा निवडा, UPI ने पैसे भरा, नंतर पेमेंट रेफरन्ससह तुमचे बुकिंग आम्हाला व्हॉट्सॲपवर पाठवा. आम्ही व्हॉट्सॲपवर तुमचे बुकिंग निश्चित करू.',
+lCin:'चेक-इन तारीख',lCout:'चेक-आउट तारीख',lGuests:'पाहुणे',lArrive:'पोहोचण्याची वेळ',lName:'तुमचे नाव',lPhone:'मोबाइल नंबर',phPhone:'१० अंकी मोबाइल नंबर',lNote:'आम्हाला काही सांगायचे आहे का? (ऐच्छिक)',
+rateNote:'प्रति रात्र ₹1,000. हंगाम आणि पाहुण्यांच्या संख्येनुसार दर बदलू शकतात; तुमचा दर वेगळा असल्यास पैसे भरण्यापूर्वी आम्ही व्हॉट्सॲपवर कळवू.',cont:'पेमेंटकडे पुढे जा',
+howH:'बुकिंग कसे करायचे',s1:'तुमची चेक-इन आणि चेक-आउट तारीख निवडा. एकूण रक्कम आपोआप दिसेल.',s2:'एकूण रक्कम UPI ने भरा: QR कोड स्कॅन करा किंवा "UPI ॲपने पैसे भरा" वर टॅप करा.',s3:'"व्हॉट्सॲपवर बुकिंग पाठवा" वर टॅप करा आणि तुमचा UPI रेफरन्स (UTR) नंबर लिहा.',s4:'आम्ही व्हॉट्सॲपवर तुमचे बुकिंग निश्चित करतो, सहसा त्याच दिवशी.',
+qFirst:'आधी काही प्रश्न आहेत? कॉल किंवा व्हॉट्सॲप करा',payH:'भरायची रक्कम',upiLbl:'UPI आयडी',payApp:'UPI ॲपने पैसे भरा',copy:'UPI आयडी कॉपी करा',
+payHelp:'"UPI ॲपने पैसे भरा" फोनवर चालते. कॉम्प्युटरवर असल्यास कोणत्याही UPI ॲपने (GPay, PhonePe, Paytm, BHIM) QR कोड स्कॅन करा.',lUtr:'पैसे भरल्यानंतर UPI रेफरन्स (UTR) नंबर',phUtr:'UPI ॲपमधील १२ अंकी नंबर',sendWa:'व्हॉट्सॲपवर बुकिंग पाठवा',change:'तारखा बदला',confirmNote:'आम्ही व्हॉट्सॲपवर उत्तर दिल्यानंतरच तुमचे बुकिंग निश्चित होईल.',
+locH:'खांडाळे येथे आम्हाला शोधा',locP:'हे फार्महाऊस महाराष्ट्रातील कोकणात, रायगड जिल्ह्यातील अलिबाग तालुक्यातील खांडाळे गावात शेतांमध्ये आहे. निघण्यापूर्वी आम्हाला मेसेज करा, आम्ही तुम्हाला लाइव्ह लोकेशन पिन पाठवू.',
+addr:'घरत फार्महाऊस, १, सिद्धेश्वर रोड,<br>खांडाळे, अलिबाग, रायगड, महाराष्ट्र ४०२२०९',maps:'गूगल मॅप्समध्ये उघडा',pin:'लोकेशन पिन मागवा',
+fAddr:'खांडाळे, अलिबाग, रायगड ४०२२०९',fCall:'कॉल किंवा व्हॉट्सॲप',fUdyam:'नोंदणीकृत सूक्ष्म उद्योग (उद्यम): UDYAM-MH-27-0297336',fShop:'महाराष्ट्र दुकाने व आस्थापना कायद्यांतर्गत नोंदणीकृत'};
+const MSG={en:{choose:'Choose your dates',night:'night',nights:'nights',eDates:'Choose your check-in and check-out dates.',eOrder:'Check-out must be after check-in.',ePast:'Check-in can’t be in the past.',eName:'Add your name.',ePhone:'Add a 10-digit mobile number.',copied:'Copied',copyFail:'Copy manually',qrFail:'QR code could not load. Use the UPI ID below.'},
+mr:{choose:'तुमच्या तारखा निवडा',night:'रात्र',nights:'रात्री',eDates:'चेक-इन आणि चेक-आउट तारखा निवडा.',eOrder:'चेक-आउट तारीख चेक-इन नंतरची असावी.',ePast:'चेक-इन तारीख आधीची असू शकत नाही.',eName:'तुमचे नाव लिहा.',ePhone:'१० अंकी मोबाइल नंबर लिहा.',copied:'कॉपी झाले',copyFail:'हाताने कॉपी करा',qrFail:'QR कोड लोड झाला नाही. खालील UPI आयडी वापरा.'}};
 const $=id=>document.getElementById(id);
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>{EN[e.dataset.t]??=e.innerHTML});document.querySelectorAll('[data-tp]').forEach(e=>{EN[e.dataset.tp]??=e.placeholder});
+let lang='en';
+function setLang(l){lang=l;document.documentElement.lang=l;const D=l=='mr'?MR:EN;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=D[e.dataset.t];if(v!=null)e.innerHTML=v});
+  document.querySelectorAll('[data-tp]').forEach(e=>{const v=D[e.dataset.tp];if(v!=null)e.placeholder=v});
+  $('lang-en').setAttribute('aria-pressed',l=='en');$('lang-mr').setAttribute('aria-pressed',l=='mr');
+  try{localStorage.setItem('gf-lang',l)}catch(x){}
+  update();if(!$('pay').hidden)$('payamt').textContent=inr(nights()*RATE);}
+$('lang-en').addEventListener('click',()=>setLang('en'));$('lang-mr').addEventListener('click',()=>setLang('mr'));
 const pad=n=>String(n).padStart(2,'0');
 const local=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -216,45 +246,45 @@ const inr=n=>'₹'+n.toLocaleString('en-IN');
 const today=new Date();$('cin').min=local(today);
 function nights(){const a=$('cin').value,b=$('cout').value;if(!a||!b)return 0;return Math.round((parse(b)-parse(a))/864e5)}
 function update(){
+  const M=MSG[lang];
   if($('cin').value){const n=parse($('cin').value);n.setDate(n.getDate()+1);$('cout').min=local(n)}
   const n=nights();
-  if(n>0){$('nights').textContent=n+(n==1?' night':' nights')+' × '+inr(RATE);$('total').textContent=inr(n*RATE)}
-  else{$('nights').textContent='Choose your dates';$('total').textContent='₹0'}
+  if(n>0){$('nights').textContent=n+' '+(n==1?M.night:M.nights)+' × '+inr(RATE);$('total').textContent=inr(n*RATE)}
+  else{$('nights').textContent=M.choose;$('total').textContent='₹0'}
 }
 ['cin','cout'].forEach(i=>$(i).addEventListener('change',update));
-let qr=null;
 function upiLink(amt,note){return 'upi://pay?pa='+encodeURIComponent(UPI)+'&pn='+encodeURIComponent(NAME)+'&am='+amt+'.00&cu=INR&tn='+encodeURIComponent(note)}
 function waLink(){
   const n=nights(),amt=n*RATE;
-  const msg=['New booking request – Gharat Farmhouse','Name: '+$('gname').value.trim(),'Mobile: '+$('gphone').value.trim(),'Check-in: '+nice($('cin').value)+(($('arrive').value)?' (arriving about '+$('arrive').value+')':''),'Check-out: '+nice($('cout').value),'Nights: '+n,'Guests: '+$('guests').value,'Amount paid: '+inr(amt),'UPI reference (UTR): '+($('utr').value.trim()||'—'),$('gnote').value.trim()?'Note: '+$('gnote').value.trim():''].filter(Boolean).join('\n');
+  const msg=['New booking request – Gharat Farmhouse','Name: '+$('gname').value.trim(),'Mobile: '+$('gphone').value.trim(),'Check-in: '+nice($('cin').value)+($('arrive').value?' (arriving about '+$('arrive').value+')':''),'Check-out: '+nice($('cout').value),'Nights: '+n,'Guests: '+$('guests').value,'Amount paid: '+inr(amt),'UPI reference (UTR): '+($('utr').value.trim()||'—'),'Language: '+(lang=='mr'?'Marathi':'English'),$('gnote').value.trim()?'Note: '+$('gnote').value.trim():''].filter(Boolean).join('\n');
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 }
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
-  const n=nights(),err=[];
-  if(!$('cin').value||!$('cout').value)err.push('Choose your check-in and check-out dates.');
-  else if(n<1)err.push('Check-out must be after check-in.');
-  else if(parse($('cin').value)<parse(local(today)))err.push('Check-in can’t be in the past.');
-  if(!$('gname').value.trim())err.push('Add your name.');
-  if(!/^\+?[0-9 ]{10,14}$/.test($('gphone').value.trim()))err.push('Add a 10-digit mobile number.');
+  const M=MSG[lang],n=nights(),err=[];
+  if(!$('cin').value||!$('cout').value)err.push(M.eDates);
+  else if(n<1)err.push(M.eOrder);
+  else if(parse($('cin').value)<parse(local(today)))err.push(M.ePast);
+  if(!$('gname').value.trim())err.push(M.eName);
+  if(!/^\+?[0-9 ]{10,14}$/.test($('gphone').value.trim()))err.push(M.ePhone);
   $('err').textContent=err.join(' ');
   if(err.length)return;
-  const amt=n*RATE,note='Gharat Farmhouse '+$('cin').value;
-  $('payamt').textContent=inr(amt);
-  const link=upiLink(amt,note);$('upilink').href=link;
+  const amt=n*RATE,link=upiLink(amt,'Gharat Farmhouse '+$('cin').value);
+  $('payamt').textContent=inr(amt);$('upilink').href=link;
   $('qr').innerHTML='';
-  try{qr=new QRCode($('qr'),{text:link,width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}catch(x){$('qr').textContent='QR code could not load. Use the UPI ID below.'}
+  try{new QRCode($('qr'),{text:link,width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}catch(x){$('qr').textContent=M.qrFail}
   $('wa').href=waLink();
   $('how').hidden=true;$('pay').hidden=false;
   $('pay').scrollIntoView({behavior:'smooth',block:'start'});
 });
-$('utr').addEventListener('input',()=>{$('wa').href=waLink()});
+['utr','gname','gphone','gnote','guests','arrive'].forEach(i=>$(i).addEventListener('input',()=>{$('wa').href=waLink()}));
 $('edit').addEventListener('click',()=>{$('pay').hidden=true;$('how').hidden=false;$('form').scrollIntoView({behavior:'smooth'})});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(UPI);$('copy').textContent='Copied'}catch(x){$('copy').textContent='Copy manually'}setTimeout(()=>$('copy').textContent='Copy UPI ID',2000)});
+$('copy').addEventListener('click',async()=>{const M=MSG[lang];try{await navigator.clipboard.writeText(UPI);$('copy').textContent=M.copied}catch(x){$('copy').textContent=M.copyFail}setTimeout(()=>{$('copy').textContent=lang=='mr'?MR.copy:EN.copy},2000)});
 const rail=$('rail'),step=d=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:'smooth'});
 $('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
 rail.addEventListener('keydown',e=>{if(e.key=='ArrowRight')step(1);if(e.key=='ArrowLeft')step(-1)});
-update();
+let saved='en';try{saved=localStorage.getItem('gf-lang')||'en'}catch(x){}
+setLang(saved=='mr'?'mr':'en');
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
