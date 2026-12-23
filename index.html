@@ -31,7 +31,8 @@ a{color:inherit}
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--redd);color:#fff}
 nav .wrap{display:flex;align-items:center;gap:14px;min-height:60px;padding-inline:max(5vw,16px);max-width:none}
-nav b{font:700 21px Outfit,Mukta,sans-serif;margin-right:auto}
+nav b{font:700 21px Outfit,Mukta,sans-serif;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav b img{height:44px;width:auto;border-radius:8px}
 nav a{text-decoration:none;font-weight:600}
 nav .links{display:flex;gap:20px}
 .lang{display:flex;border:2px solid #fff;border-radius:999px;overflow:hidden}
@@ -39,12 +40,13 @@ nav .links{display:flex;gap:20px}
 .lang button[aria-pressed=true]{background:#fff;color:var(--red)}
 @media(max-width:700px){nav .links{display:none}nav .book{display:none}}
 </style>
-<nav><div class="wrap"><b data-t="brand">Gharat Farmhouse</b><div class="links"><a href="#stay" data-t="navStay">The stay</a><a href="#photos" data-t="navPhotos">Photos</a><a href="#location" data-t="navLoc">Location</a></div><div class="lang" role="group" aria-label="Language / भाषा"><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-mr" aria-pressed="false">मराठी</button></div><a class="btn sun book" href="#book" style="min-height:40px" data-t="navBook">Book</a></div></nav>
+<nav><div class="wrap"><b><img src="img/logo-small.jpg" alt="Gharat's Farmhouse logo" width="70" height="44"><span data-t="brand">Gharat Farmhouse</span></b><div class="links"><a href="#stay" data-t="navStay">The stay</a><a href="#photos" data-t="navPhotos">Photos</a><a href="#location" data-t="navLoc">Location</a></div><div class="lang" role="group" aria-label="Language / भाषा"><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-mr" aria-pressed="false">मराठी</button></div><a class="btn sun book" href="#book" style="min-height:40px" data-t="navBook">Book</a></div></nav>
 
 <style>
 .hero{background:var(--redd);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(88vh,760px)}
 .hero .txt{padding:clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px}
 .hero h1{font-size:clamp(40px,6vw,64px)}
+.hero .logo{width:min(340px,80%);height:auto;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .hero p{font-size:19px;max-width:32em;margin:0;color:#f5e6df}
 .price{display:flex;align-items:baseline;gap:10px;font-family:Outfit,Mukta,sans-serif;flex-wrap:wrap}
 .price strong{font-size:44px;color:var(--sun)}
@@ -56,6 +58,7 @@ nav .links{display:flex;gap:20px}
 </style>
 <header class="hero">
   <div class="txt">
+    <img class="logo" src="img/logo.jpg" alt="घरत फार्महाऊस – Gharat's Farmhouse logo" width="640" height="402">
     <h1 data-t="brand">Gharat Farmhouse</h1>
     <p data-t="heroP">A quiet family farmhouse in Khandale village, Alibag, Raigad. One private room, your own kitchen and hall, a lit garden for dinner, and green paddy fields all around.</p>
     <div class="price"><strong>₹1,000</strong><span data-t="perNight">per night, from</span></div>
@@ -99,6 +102,7 @@ nav .links{display:flex;gap:20px}
 <section class="band" id="photos"><div class="wrap">
   <div class="head"><h2 data-t="navPhotos">Photos</h2><div class="ctl"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div></div>
   <div class="rail" id="rail" tabindex="0">
+    <figure><img src="img/gate.jpg" alt="Entrance gate of Gharat's Farmhouse with name board" loading="lazy"><figcaption data-t="capGate">Main gate</figcaption></figure>
     <figure><img src="img/terrace.jpg" alt="Garden dining at night" loading="lazy"><figcaption data-t="capTerrace">Garden dining</figcaption></figure>
     <figure><img src="img/fields.jpg" alt="Green paddy fields under trees" loading="lazy"><figcaption data-t="capFields">Paddy fields next door</figcaption></figure>
     <figure><img src="img/courtyard.jpg" alt="Farmhouse front with tiled courtyard and palm tree" loading="lazy"><figcaption data-t="capCourt">Front courtyard</figcaption></figure>
@@ -183,6 +187,7 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Muk
 #location{background:var(--redd);color:#fff}
 #location .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
 #location img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+#location .gate{margin:0}#location .gate figcaption{margin-top:8px;font-weight:600;color:#f5e6df}
 #location p{color:#f5e6df}
 #location address{font-style:normal;font-size:19px;margin:14px 0 20px}
 @media(max-width:820px){#location .grid{grid-template-columns:1fr}}
@@ -194,7 +199,7 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Muk
     <address data-t="addr">Gharat Farmhouse, 1, Siddeshwar Road,<br>Khandale, Alibag, Raigad, Maharashtra 402209</address>
     <div class="row"><a class="btn sun" href="https://www.google.com/maps/search/?api=1&query=18.6681146%2C72.9077847" data-t="maps">Open in Google Maps</a><a class="btn ghost" href="https://wa.me/919004858423?text=Hi%2C%20please%20send%20the%20location%20of%20Gharat%20Farmhouse" data-t="pin">Ask for location pin</a></div>
   </div>
-  <img src="img/fields.jpg" alt="Paddy fields beside the farmhouse" loading="lazy">
+  <figure class="gate"><img src="img/gate.jpg" alt="Entrance gate of Gharat's Farmhouse with name board" loading="lazy"><figcaption data-t="gateCap">Look for this gate with the "Gharat's Farmhouse" board.</figcaption></figure>
 </div></section>
 
 <style>
@@ -220,7 +225,7 @@ perNight:'प्रति रात्र, पासून',heroBook:'तार�
 stayH:'संपूर्ण जागा फक्त तुमची',stayP:'घरत फार्महाऊसमध्ये एका वेळी एकच बुकिंग घेतले जाते: जोडपे, छोटे कुटुंब किंवा मित्रमंडळींना खोली, स्वयंपाकघर आणि हॉल पूर्णपणे स्वतःसाठी मिळतात. चेक-इन आणि चेक-आउटची वेळ लवचिक आहे, त्यामुळे तुम्ही कधी पोहोचणार ते आम्हाला कळवा.',
 roomH:'खोली',roomP:'दोन सिंगल बेड, एअर कंडिशनर, सीलिंग फॅन आणि मसाज चेअर.',kitH:'स्वयंपाकघर',kitP:'स्वतःचे जेवण बनवा: गॅस शेगडी, सिंक, ओटा आणि साठवणीची जागा.',bathH:'बाथरूम',bathP:'खोलीला जोडलेले, मार्बल टाइल्सचे बाथरूम, हँड शॉवरसह.',
 f1:'एसी खोली',f2:'खाजगी स्वयंपाकघर',f3:'हॉल',f4:'बागेत जेवणाची सोय',f5:'भातशेतीचे दृश्य',f6:'मोकळे अंगण',f7:'लवचिक चेक-इन व चेक-आउट',
-capTerrace:'बागेत जेवण',capFields:'शेजारील भातशेती',capCourt:'समोरचे अंगण',capKit:'स्वयंपाकघर',capBath:'बाथरूम',
+capGate:'मुख्य गेट',gateCap:'"घरत फार्महाऊस" फलक असलेला हा गेट शोधा.',capTerrace:'बागेत जेवण',capFields:'शेजारील भातशेती',capCourt:'समोरचे अंगण',capKit:'स्वयंपाकघर',capBath:'बाथरूम',
 bookH:'बुक करा आणि पैसे भरा',bookP:'तुमच्या तारखा निवडा, UPI ने पैसे भरा, नंतर पेमेंट रेफरन्ससह तुमचे बुकिंग आम्हाला व्हॉट्सॲपवर पाठवा. आम्ही व्हॉट्सॲपवर तुमचे बुकिंग निश्चित करू.',
 lCin:'चेक-इन तारीख',lCout:'चेक-आउट तारीख',lGuests:'पाहुणे',lArrive:'पोहोचण्याची वेळ',lName:'तुमचे नाव',lPhone:'मोबाइल नंबर',phPhone:'१० अंकी मोबाइल नंबर',lNote:'आम्हाला काही सांगायचे आहे का? (ऐच्छिक)',
 rateNote:'प्रति रात्र ₹1,000. हंगाम आणि पाहुण्यांच्या संख्येनुसार दर बदलू शकतात; तुमचा दर वेगळा असल्यास पैसे भरण्यापूर्वी आम्ही व्हॉट्सॲपवर कळवू.',cont:'पेमेंटकडे पुढे जा',
