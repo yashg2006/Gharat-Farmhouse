@@ -151,14 +151,14 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Muk
         <div><label for="cout" data-t="lCout">Check-out date</label><input type="date" id="cout" required></div>
       </div>
       <div class="two">
-        <div><label for="guests" data-t="lGuests">Guests</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div><label for="guests" data-t="lGuests">Guests</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
         <div><label for="arrive" data-t="lArrive">Arrival time</label><input type="time" id="arrive" value="12:00"></div>
       </div>
       <label for="gname" data-t="lName">Your name</label><input id="gname" autocomplete="name" required>
       <label for="gphone" data-t="lPhone">Mobile number</label><input id="gphone" type="tel" inputmode="tel" autocomplete="tel" data-tp="phPhone" placeholder="10-digit mobile" required>
       <label for="gnote" data-t="lNote">Anything we should know? (optional)</label><textarea id="gnote" rows="2"></textarea>
       <div class="sum"><span id="nights">Choose your dates</span><strong id="total">₹0</strong></div>
-      <p class="small" data-t="rateNote">₹1,000 per night. Rates can vary by season and group size; if your price differs, we'll tell you on WhatsApp before you pay.</p>
+      <p class="small" data-t="rateNote">Per night: 1–2 guests ₹1,000 · 3–5 guests ₹2,000 · 6 or more guests ₹5,000. The total and the UPI QR code update with the number of guests.</p>
       <p class="small" id="booked"></p>
       <p class="err" id="err" role="alert"></p>
       <button class="btn sun" type="submit" style="width:100%" data-t="cont">Continue to payment</button>
@@ -227,7 +227,7 @@ footer p{margin:4px 0}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
-const RATE=1000, UPI='8591486497@ptyes', NAME='YASH VIJAY GHARAT', WA='919004858423';
+const rateFor=g=>g<=2?1000:g<=5?2000:5000, UPI='8591486497@ptyes', NAME='YASH VIJAY GHARAT', WA='919004858423';
 const MR={
 brand:'घरत फार्महाऊस',navStay:'निवास',navPhotos:'फोटो',navLoc:'पत्ता',navBook:'बुक करा',
 heroP:'खांडाळे गाव, अलिबाग, रायगड येथील शांत, कौटुंबिक फार्महाऊस. एक खाजगी खोली, तुमचे स्वतःचे स्वयंपाकघर आणि हॉल, रात्रीच्या जेवणासाठी दिव्यांनी सजलेली बाग आणि चारही बाजूंनी हिरवीगार भातशेती.',
@@ -238,7 +238,7 @@ f1:'एसी खोली',f2:'खाजगी स्वयंपाकघर',
 capGate:'मुख्य गेट',gateCap:'"घरत फार्महाऊस" फलक असलेला हा गेट शोधा.',capTerrace:'बागेत जेवण',capFields:'शेजारील भातशेती',capCourt:'समोरचे अंगण',capKit:'स्वयंपाकघर',capBath:'बाथरूम',
 bookH:'बुक करा आणि पैसे भरा',bookP:'तुमच्या तारखा निवडा, UPI ने पैसे भरा, नंतर पेमेंट रेफरन्ससह तुमचे बुकिंग आम्हाला व्हॉट्सॲपवर पाठवा. आम्ही व्हॉट्सॲपवर तुमचे बुकिंग निश्चित करू.',
 lCin:'चेक-इन तारीख',lCout:'चेक-आउट तारीख',lGuests:'पाहुणे',lArrive:'पोहोचण्याची वेळ',lName:'तुमचे नाव',lPhone:'मोबाइल नंबर',phPhone:'१० अंकी मोबाइल नंबर',lNote:'आम्हाला काही सांगायचे आहे का? (ऐच्छिक)',
-rateNote:'प्रति रात्र ₹1,000. हंगाम आणि पाहुण्यांच्या संख्येनुसार दर बदलू शकतात; तुमचा दर वेगळा असल्यास पैसे भरण्यापूर्वी आम्ही व्हॉट्सॲपवर कळवू.',cont:'पेमेंटकडे पुढे जा',
+rateNote:'प्रति रात्र: १–२ पाहुणे ₹1,000 · ३–५ पाहुणे ₹2,000 · ६ किंवा अधिक पाहुणे ₹5,000. पाहुण्यांच्या संख्येनुसार एकूण रक्कम आणि UPI QR कोड बदलतो.',cont:'पेमेंटकडे पुढे जा',
 howH:'बुकिंग कसे करायचे',s1:'तुमची चेक-इन आणि चेक-आउट तारीख निवडा. एकूण रक्कम आपोआप दिसेल.',s2:'एकूण रक्कम UPI ने भरा: QR कोड स्कॅन करा किंवा "UPI ॲपने पैसे भरा" वर टॅप करा.',s3:'"व्हॉट्सॲपवर बुकिंग पाठवा" वर टॅप करा आणि तुमचा UPI रेफरन्स (UTR) नंबर लिहा.',s4:'आम्ही व्हॉट्सॲपवर तुमचे बुकिंग निश्चित करतो, सहसा त्याच दिवशी.',
 qFirst:'आधी काही प्रश्न आहेत? कॉल किंवा व्हॉट्सॲप करा',payH:'भरायची रक्कम',upiLbl:'UPI आयडी',payApp:'UPI ॲपने पैसे भरा',copy:'UPI आयडी कॉपी करा',
 payHelp:'"UPI ॲपने पैसे भरा" फोनवर चालते. कॉम्प्युटरवर असल्यास कोणत्याही UPI ॲपने (GPay, PhonePe, Paytm, BHIM) QR कोड स्कॅन करा.',lUtr:'पैसे भरल्यानंतर UPI रेफरन्स (UTR) नंबर',phUtr:'UPI ॲपमधील १२ अंकी नंबर',sendWa:'व्हॉट्सॲपवर बुकिंग पाठवा',change:'तारखा बदला',bookedLbl:'आधीच बुक झालेल्या तारखा',confirmNote:'आम्ही व्हॉट्सॲपवर उत्तर दिल्यानंतरच तुमचे बुकिंग निश्चित होईल.',
@@ -251,6 +251,7 @@ const SB_URL='https://qyucbtqdtzbglvuyphxj.supabase.co',SB_KEY='eyJhbGciOiJIUzI1
 let SB=null;try{SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}})}catch(x){}
 let RANGES=[];
 const $=id=>document.getElementById(id);
+const rate=()=>rateFor(+$('guests').value);
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>{EN[e.dataset.t]??=e.innerHTML});document.querySelectorAll('[data-tp]').forEach(e=>{EN[e.dataset.tp]??=e.placeholder});
 let lang='en';
 function setLang(l){lang=l;document.documentElement.lang=l;const D=l=='mr'?MR:EN;
@@ -258,7 +259,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;const D=l=='mr'?MR:EN
   document.querySelectorAll('[data-tp]').forEach(e=>{const v=D[e.dataset.tp];if(v!=null)e.placeholder=v});
   $('lang-en').setAttribute('aria-pressed',l=='en');$('lang-mr').setAttribute('aria-pressed',l=='mr');
   try{localStorage.setItem('gf-lang',l)}catch(x){}
-  update();showRanges();if(!$('pay').hidden)$('payamt').textContent=inr(nights()*RATE);}
+  update();showRanges();if(!$('pay').hidden)$('payamt').textContent=inr(nights()*rate());}
 $('lang-en').addEventListener('click',()=>setLang('en'));$('lang-mr').addEventListener('click',()=>setLang('mr'));
 const pad=n=>String(n).padStart(2,'0');
 const local=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -271,13 +272,13 @@ function update(){
   const M=MSG[lang];
   if($('cin').value){const n=parse($('cin').value);n.setDate(n.getDate()+1);$('cout').min=local(n)}
   const n=nights();
-  if(n>0){$('nights').textContent=n+' '+(n==1?M.night:M.nights)+' × '+inr(RATE);$('total').textContent=inr(n*RATE)}
+  if(n>0){$('nights').textContent=n+' '+(n==1?M.night:M.nights)+' × '+inr(rate());$('total').textContent=inr(n*rate())}
   else{$('nights').textContent=M.choose;$('total').textContent='₹0'}
 }
-['cin','cout'].forEach(i=>$(i).addEventListener('change',update));
+['cin','cout','guests'].forEach(i=>$(i).addEventListener('change',()=>{update();if(!$('pay').hidden){$('pay').hidden=true;$('how').hidden=false}}));
 function upiLink(amt,note){return 'upi://pay?pa='+encodeURIComponent(UPI)+'&pn='+encodeURIComponent(NAME)+'&am='+amt+'.00&cu=INR&tn='+encodeURIComponent(note)}
 function waLink(ref){
-  const n=nights(),amt=n*RATE;
+  const n=nights(),amt=n*rate();
   const msg=['New booking request – Gharat Farmhouse','Booking ref: '+(ref||'—'),'Name: '+$('gname').value.trim(),'Mobile: '+$('gphone').value.trim(),'Check-in: '+nice($('cin').value)+($('arrive').value?' (arriving about '+$('arrive').value+')':''),'Check-out: '+nice($('cout').value),'Nights: '+n,'Guests: '+$('guests').value,'Amount paid: '+inr(amt),'UPI reference (UTR): '+($('utr').value.trim()||'—'),'Language: '+(lang=='mr'?'Marathi':'English'),$('gnote').value.trim()?'Note: '+$('gnote').value.trim():''].filter(Boolean).join('\n');
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 }
@@ -296,7 +297,7 @@ $('form').addEventListener('submit',e=>{
   if(!/^\+?[0-9 ]{10,14}$/.test($('gphone').value.trim()))err.push(M.ePhone);
   $('err').textContent=err.join(' ');
   if(err.length)return;
-  const amt=n*RATE,link=upiLink(amt,'Gharat Farmhouse '+$('cin').value);
+  const amt=n*rate(),link=upiLink(amt,'Gharat Farmhouse '+$('cin').value);
   $('payamt').textContent=inr(amt);$('upilink').href=link;
   $('qr').innerHTML='';
   try{new QRCode($('qr'),{text:link,width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}catch(x){$('qr').textContent=M.qrFail}
@@ -308,7 +309,7 @@ let savedRef=null,savedKey='';
 $('wa').addEventListener('click',async()=>{
   const M=MSG[lang];$('err2').textContent='';
   if($('utr').value.trim().length<6){$('err2').textContent=M.needUtr;$('utr').focus();return}
-  const key=[$('cin').value,$('cout').value,$('gname').value,$('gphone').value,$('utr').value].join('|');
+  const key=[$('cin').value,$('cout').value,$('guests').value,$('gname').value,$('gphone').value,$('utr').value].join('|');
   if(!savedRef||savedKey!==key){
     if(!SB){$('err2').textContent=M.saveFail;return}
     $('wa').disabled=true;$('refline').textContent=M.saving;
