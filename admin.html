@@ -31,6 +31,8 @@ input{width:100%;min-height:48px;padding:10px 14px;font:16px Mukta,sans-serif;bo
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .msg{font-weight:600;margin:8px 0 0}.err{color:#c0392b}.ok{color:var(--green)}
 .soft{color:var(--soft)}
+.card.hl{outline:3px solid var(--sun)}
+.stars{color:var(--sun);letter-spacing:2px}
 .ask{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
 </style>
 </head>
@@ -51,6 +53,7 @@ input{width:100%;min-height:48px;padding:10px 14px;font:16px Mukta,sans-serif;bo
       <button data-f="pending" aria-pressed="true">Waiting for payment check</button>
       <button data-f="confirmed" aria-pressed="false">Confirmed</button>
       <button data-f="cancelled" aria-pressed="false">Cancelled</button>
+      <button data-f="reviews" aria-pressed="false">Reviews</button>
       <button id="reload" aria-pressed="false">↻ Refresh</button>
     </div>
     <p class="soft" id="hint">Check the UTR in your UPI app first. Then press Confirm: the dates get blocked on the website, a PDF confirmation is made, and WhatsApp opens to the guest.</p>
@@ -70,7 +73,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const nice=s=>parse(s).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const inr=n=>'Rs '+Number(n).toLocaleString('en-IN');
-let rows=[],filter='pending',asking=null;
+let rows=[],revs=[],filter='pending',asking=null,focusId=null;
 
 async function boot(){
   const {data:{session}}=await SB.auth.getSession();
@@ -92,19 +95,27 @@ SB.auth.onAuthStateChange(()=>boot());
 async function load(){
   const {data,error}=await SB.from('bookings').select('*').order('check_in',{ascending:true});
   if(error){$('list').innerHTML='<p class="msg err">Could not load bookings: '+esc(error.message)+'</p>';return}
-  rows=data;render();
+  rows=data;
+  const rv=await SB.from('reviews').select('*').order('created_at',{ascending:false});
+  revs=rv.error?[]:rv.data;
+  const ref=decodeURIComponent(location.hash.slice(1));const hit=ref&&rows.find(x=>x.ref===ref);
+  if(hit){filter=hit.status;focusId=hit.id;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filter))}
+  render();
+  if(hit){const c=document.querySelector(`[data-id="${hit.id}"]`);if(c){c.scrollIntoView({block:'center'});const m=c.querySelector('[data-m]');m.className='msg ok';m.textContent='Opened from WhatsApp. Tap "Receipt (PDF)" to download or share this booking\'s receipt.'}}
 }
 document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));asking=null;render()}));
 $('reload').addEventListener('click',load);
 
 function render(){
+  const rc=document.querySelector('[data-f=reviews]');if(rc)rc.textContent='Reviews ('+revs.filter(v=>v.status==='pending').length+' new)';
+  if(filter==='reviews')return renderReviews();
   const list=rows.filter(r=>r.status===filter);
   const count=s=>rows.filter(r=>r.status===s).length;
   document.querySelector('[data-f=pending]').textContent='Waiting for payment check ('+count('pending')+')';
   document.querySelector('[data-f=confirmed]').textContent='Confirmed ('+count('confirmed')+')';
   document.querySelector('[data-f=cancelled]').textContent='Cancelled ('+count('cancelled')+')';
   if(!list.length){$('list').innerHTML='<p class="soft">No '+filter+' bookings.</p>';return}
-  $('list').innerHTML=list.map(r=>`<article class="card ${r.status}" data-id="${esc(r.id)}">
+  $('list').innerHTML=list.map(r=>`<article class="card ${r.status}${r.id===focusId?' hl':''}" data-id="${esc(r.id)}">
     <h3>${esc(r.guest_name)} <span class="tag">${esc(r.ref)}</span> <span class="tag">${esc(r.status)}</span></h3>
     <div class="grid">
       <div><span>Dates</span>${esc(nice(r.check_in))} → ${esc(nice(r.check_out))}</div>
@@ -117,7 +128,7 @@ function render(){
     ${r.note?`<p class="soft">Note: ${esc(r.note)}</p>`:''}
     <div class="row">${r.status==='pending'?`<button class="btn go" data-a="confirm">Payment received – Confirm</button><button class="btn ghost" data-a="cancel">Cancel</button>`:''}
     ${r.status==='confirmed'?`<button class="btn sun" data-a="wa">Open WhatsApp chat</button><button class="btn go" data-a="pdf">Share / download PDF</button><button class="btn ghost" data-a="cancel">Cancel booking</button>`:''}
-    <a class="btn ghost" href="https://wa.me/91${esc(r.phone)}">Message guest</a></div>
+    <button class="btn ghost" data-a="receipt">Receipt (PDF)</button><a class="btn ghost" href="https://wa.me/91${esc(r.phone)}">Message guest</a></div>
     ${asking===r.id?`<div class="ask"><b>Cancel ${esc(r.ref)}?</b> The dates will open again on the website. <div class="row"><button class="btn ghost" data-a="yes-cancel" style="border-color:#c0392b;color:#c0392b">Yes, cancel it</button><button class="btn ghost" data-a="no-cancel">Keep it</button></div></div>`:''}
     <p class="msg" data-m></p>
   </article>`).join('');
@@ -137,6 +148,7 @@ $('list').addEventListener('click',async e=>{
   }
   if(a==='wa')return openWa(r);
   if(a==='pdf')return sharePdf(r,say);
+  if(a==='receipt'){let d;try{d=makeReceipt(r)}catch(x){say('Could not make the receipt: '+x.message,'err');return}return shareDoc(d,'Receipt-'+r.ref+'.pdf','Receipt '+r.ref,say)}
   if(a==='cancel'){asking=r.id;render();return}
   if(a==='no-cancel'){asking=null;render();return}
   if(a==='yes-cancel'){
@@ -187,6 +199,70 @@ function makePdf(r){
   d.setFontSize(9);d.setTextColor(107,93,86);
   d.text('Udyam: UDYAM-MH-27-0297336  ·  Registered under the Maharashtra Shops and Establishments Act',18,285);
   return d;
+}
+function renderReviews(){
+  if(!revs.length){$('list').innerHTML='<p class="soft">No reviews yet. Share the website\'s Reviews section with guests who stayed.</p>';return}
+  const order={pending:0,approved:1,rejected:2};
+  $('list').innerHTML=[...revs].sort((a,b)=>order[a.status]-order[b.status]).map(v=>`<article class="card ${v.status==='approved'?'confirmed':v.status==='pending'?'pending':'cancelled'}" data-rid="${esc(v.id)}">
+    <h3>${esc(v.name)} <span class="stars">${'★'.repeat(v.rating)}</span> <span class="tag">${esc(v.status)}</span></h3>
+    <p class="soft">${esc(v.stayed||'')} · sent ${esc(new Date(v.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}))}${v.lang==='mr'?' · Marathi':''}</p>
+    <p style="white-space:pre-line">${esc(v.body)}</p>
+    <div class="row">${v.status!=='approved'?'<button class="btn go" data-r="approved">Approve – show on website</button>':''}${v.status!=='rejected'?`<button class="btn ghost" data-r="rejected">${v.status==='approved'?'Hide from website':'Reject'}</button>`:''}</div>
+  </article>`).join('');
+}
+$('list').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-r]');if(!b)return;
+  const id=b.closest('[data-rid]').dataset.rid;b.disabled=true;
+  const {data,error}=await SB.from('reviews').update({status:b.dataset.r}).eq('id',id).select().single();
+  if(error){b.disabled=false;alertBox(b,error.message);return}
+  Object.assign(revs.find(v=>v.id===id),data);render();
+});
+function alertBox(el,t){const p=document.createElement('p');p.className='msg err';p.textContent='Could not update: '+t;el.closest('.card').appendChild(p)}
+
+function makeReceipt(r){
+  const {jsPDF}=window.jspdf;const d=new jsPDF({unit:'mm',format:'a4'});const W=210,L=18,Rt=W-18;let y;
+  const money=n=>'Rs '+Number(n).toLocaleString('en-IN')+'.00';
+  d.setFillColor(143,52,32);d.rect(0,0,W,30,'F');d.setTextColor(255,255,255);
+  d.setFont('helvetica','bold');d.setFontSize(20);d.text('Gharat Farmhouse',L,15);
+  d.setFont('helvetica','normal');d.setFontSize(10);d.text('1, Siddeshwar Road, Khandale, Alibag, Raigad, Maharashtra 402209  ·  '+HOST_PHONE,L,23);
+  d.setTextColor(29,21,18);d.setFont('helvetica','bold');d.setFontSize(17);d.text('PAYMENT RECEIPT',L,44);
+  const st=r.status==='confirmed'?['PAYMENT VERIFIED',[47,107,42]]:r.status==='cancelled'?['BOOKING CANCELLED',[150,40,30]]:['PENDING VERIFICATION',[200,140,0]];
+  d.setFillColor(...st[1]);d.roundedRect(Rt-62,37,62,10,3,3,'F');d.setTextColor(255,255,255);d.setFontSize(9.5);d.text(st[0],Rt-31,43.5,{align:'center'});
+  d.setTextColor(29,21,18);d.setFontSize(10);
+  const kv=(k,v,x,yy)=>{d.setFont('helvetica','bold');d.text(k,x,yy);d.setFont('helvetica','normal');d.text(String(v),x+34,yy)};
+  y=56;kv('Receipt no.','R-'+r.ref,L,y);kv('Booking ref',r.ref,110,y);
+  y+=7;kv('Receipt date',new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),L,y);kv('Booked on',new Date(r.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}),110,y);
+  y+=12;d.setFont('helvetica','bold');d.setFontSize(11);d.text('Billed to',L,y);d.setFont('helvetica','normal');d.setFontSize(10);
+  y+=6;d.text(r.guest_name,L,y);y+=5.5;d.text('Mobile: +91 '+r.phone,L,y);y+=5.5;d.text('Guests: '+r.guests+(r.arrival_time?'   ·   Arrival: '+r.arrival_time:''),L,y);
+  // items table
+  y+=11;d.setFillColor(246,241,238);d.rect(L,y-6,Rt-L,9,'F');d.setFont('helvetica','bold');
+  d.text('Description',L+2,y);d.text('Nights',125,y,{align:'right'});d.text('Rate / night',158,y,{align:'right'});d.text('Amount',Rt-2,y,{align:'right'});
+  y+=10;d.setFont('helvetica','normal');
+  const desc=d.splitTextToSize('Homestay accommodation, '+r.guests+' guest'+(r.guests>1?'s':'')+'\n'+nice(r.check_in)+' to '+nice(r.check_out),88);
+  d.text(desc,L+2,y);d.text(String(r.nights),125,y,{align:'right'});d.text(money(r.rate),158,y,{align:'right'});d.text(money(r.rate*r.nights),Rt-2,y,{align:'right'});
+  y+=6*desc.length+4;d.setDrawColor(228,218,212);d.line(L,y,Rt,y);y+=7;
+  const tot=(k,v,b)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(b?12:10);d.text(k,150,y,{align:'right'});d.text(v,Rt-2,y,{align:'right'});y+=b?8:6};
+  tot('Subtotal',money(r.rate*r.nights));tot('GST','Not applicable');tot('Total',money(r.amount),true);
+  d.setFontSize(10);d.setFont('helvetica','normal');
+  const words=(()=>{const n=Number(r.amount);const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];const two=x=>x<20?a[x]:t[Math.floor(x/10)]+(x%10?' '+a[x%10]:'');const three=x=>(x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');let s='',l=Math.floor(n/100000),th=Math.floor(n%100000/1000),r_=n%1000;if(l)s+=two(l)+' Lakh ';if(th)s+=two(th)+' Thousand ';if(r_)s+=three(r_);return (s.trim()||'Zero')+' Rupees Only'})();
+  d.text('Amount in words: '+words,L,y);y+=11;
+  d.setFont('helvetica','bold');d.setFontSize(11);d.text('Payment details',L,y);y+=6.5;d.setFontSize(10);
+  const pr=(k,v)=>{d.setFont('helvetica','bold');d.text(k,L,y);d.setFont('helvetica','normal');d.text(String(v),L+40,y);y+=6};
+  pr('Payment mode','UPI');pr('Paid to','8591486497@ptyes (Yash Vijay Gharat)');pr('UPI ref (UTR)',r.utr||'-');
+  pr('Status',r.status==='confirmed'?'Received and verified'+(r.confirmed_at?' on '+new Date(r.confirmed_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):''):r.status==='cancelled'?'Booking cancelled':'Submitted by guest, awaiting verification');
+  if(r.note){pr('Guest note',r.note.slice(0,80))}
+  d.setFontSize(9);d.setTextColor(107,93,86);
+  d.text('Proprietor: Yash Vijay Gharat  ·  Udyam: UDYAM-MH-27-0297336',L,276);
+  d.text('Registered under the Maharashtra Shops and Establishments Act. Not registered under GST; no GST charged.',L,281);
+  d.text('This is a computer-generated receipt.',L,286);
+  return d;
+}
+async function shareDoc(d,name,title,say){
+  const file=new File([d.output('blob')],name,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title});say('Shared '+name+'.','ok');return}catch(x){if(x.name==='AbortError')return}
+  }
+  d.save(name);say('Downloaded '+name+'.','ok');
 }
 async function sharePdf(r,say){
   let d;try{d=makePdf(r)}catch(x){say('Could not make the PDF: '+x.message,'err');return}

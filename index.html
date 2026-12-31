@@ -44,7 +44,7 @@ nav .links{display:flex;gap:20px}
 .lang button[aria-pressed=true]{background:#fff;color:var(--red)}
 @media(max-width:700px){nav .links{display:none}nav .book{display:none}}
 </style>
-<nav><div class="wrap"><b><img class="navlogo" src="img/logo-round-small.jpg" alt="Gharat's Farmhouse logo" width="46" height="46"><span data-t="brand">Gharat Farmhouse</span></b><div class="links"><a href="#stay" data-t="navStay">The stay</a><a href="#photos" data-t="navPhotos">Photos</a><a href="#location" data-t="navLoc">Location</a></div><div class="lang" role="group" aria-label="Language / भाषा"><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-mr" aria-pressed="false">मराठी</button></div><a class="btn sun book" href="#book" style="min-height:40px" data-t="navBook">Book</a></div></nav>
+<nav><div class="wrap"><b><img class="navlogo" src="img/logo-round-small.jpg" alt="Gharat's Farmhouse logo" width="46" height="46"><span data-t="brand">Gharat Farmhouse</span></b><div class="links"><a href="#stay" data-t="navStay">The stay</a><a href="#photos" data-t="navPhotos">Photos</a><a href="#reviews" data-t="navRev">Reviews</a><a href="#location" data-t="navLoc">Location</a></div><div class="lang" role="group" aria-label="Language / भाषा"><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-mr" aria-pressed="false">मराठी</button></div><a class="btn sun book" href="#book" style="min-height:40px" data-t="navBook">Book</a></div></nav>
 
 <style>
 .hero{background:var(--redd);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(88vh,760px)}
@@ -141,6 +141,38 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Muk
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 @media(max-width:820px){#book .grid{grid-template-columns:1fr}}
 </style>
+<style>
+#reviews .top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+#reviews .avg{font:700 40px Outfit,sans-serif;color:light-dark(var(--red),var(--sun))}
+#reviews .avg small{font:600 16px Mukta,sans-serif;color:var(--soft);margin-left:8px}
+.stars{color:var(--sun);letter-spacing:2px}
+#rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:20px 0 28px}
+.rev{background:var(--card);border-radius:14px;padding:16px 18px}
+.rev b{display:block}.rev .meta{color:var(--soft);font-size:14px}
+.rev p{margin:8px 0 0;white-space:pre-line}
+#rform{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,28px);max-width:640px}
+.pick{display:flex;gap:4px;margin-top:4px}
+.pick button{font-size:34px;line-height:1;background:none;border:0;cursor:pointer;color:var(--line);padding:2px 4px;min-width:44px;min-height:44px}
+.pick button.on{color:var(--sun)}
+</style>
+<section class="band" id="reviews"><div class="wrap">
+  <div class="top"><h2 data-t="revH">Guest reviews</h2><div class="avg" id="ravg"></div></div>
+  <div id="rlist"><p class="small" data-t="revNone">No reviews yet. Stayed with us? Be the first to write one.</p></div>
+  <form id="rform" novalidate>
+    <h3 data-t="revFormH">Write a review</h3>
+    <p class="small" data-t="revFormP">Stayed at Gharat Farmhouse? Tell other guests about it. Reviews appear after a quick check by the host.</p>
+    <label data-t="revRating">Your rating</label>
+    <div class="pick" id="pick" role="radiogroup" aria-label="Rating">
+      <button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button>
+    </div>
+    <label for="rname" data-t="revName">Your name</label><input id="rname" autocomplete="name" maxlength="60">
+    <label for="rstay" data-t="revStay">When did you stay? (optional)</label><input id="rstay" maxlength="20" data-tp="phStay" placeholder="e.g. Dec 2026">
+    <label for="rbody" data-t="revBody">Your review</label><textarea id="rbody" rows="4" maxlength="1000" data-tp="phBody" placeholder="What did you like about the stay, food, rooms and location?"></textarea>
+    <p class="err" id="rerr" role="alert"></p>
+    <button class="btn sun" type="submit" id="rsend" data-t="revSend">Submit review</button>
+  </form>
+</div></section>
+
 <section class="band" id="book"><div class="wrap">
   <h2 data-t="bookH">Book and pay</h2>
   <p class="lead" data-t="bookP">Choose your dates, pay by UPI, then send us your booking on WhatsApp with the payment reference. We confirm your stay on WhatsApp.</p>
@@ -235,7 +267,7 @@ perNight:'प्रति रात्र, पासून',heroBook:'तार�
 stayH:'संपूर्ण जागा फक्त तुमची',stayP:'घरत फार्महाऊसमध्ये एका वेळी एकच बुकिंग घेतले जाते: जोडपे, छोटे कुटुंब किंवा मित्रमंडळींना खोली, स्वयंपाकघर आणि हॉल पूर्णपणे स्वतःसाठी मिळतात. चेक-इन आणि चेक-आउटची वेळ लवचिक आहे, त्यामुळे तुम्ही कधी पोहोचणार ते आम्हाला कळवा.',
 roomH:'खोली',roomP:'दोन सिंगल बेड, एअर कंडिशनर, सीलिंग फॅन आणि मसाज चेअर.',kitH:'स्वयंपाकघर',kitP:'स्वतःचे जेवण बनवा: गॅस शेगडी, सिंक, ओटा आणि साठवणीची जागा.',bathH:'बाथरूम',bathP:'खोलीला जोडलेले, मार्बल टाइल्सचे बाथरूम, हँड शॉवरसह.',
 f1:'एसी खोली',f2:'खाजगी स्वयंपाकघर',f3:'हॉल',f4:'बागेत जेवणाची सोय',f5:'भातशेतीचे दृश्य',f6:'मोकळे अंगण',f7:'लवचिक चेक-इन व चेक-आउट',
-capGate:'मुख्य गेट',gateCap:'"घरत फार्महाऊस" फलक असलेला हा गेट शोधा.',capTerrace:'बागेत जेवण',capFields:'शेजारील भातशेती',capCourt:'समोरचे अंगण',capKit:'स्वयंपाकघर',capBath:'बाथरूम',
+capGate:'मुख्य गेट',gateCap:'"घरत फार्महाऊस" फलक असलेला हा गेट शोधा.',revH:'पाहुण्यांचे अभिप्राय',revNone:'अजून अभिप्राय नाहीत. आमच्याकडे राहिला आहात? पहिला अभिप्राय तुम्हीच लिहा.',revFormH:'अभिप्राय लिहा',revFormP:'घरत फार्महाऊसमध्ये राहिला आहात? इतर पाहुण्यांना तुमचा अनुभव सांगा. यजमानांनी तपासल्यानंतर अभिप्राय दिसतो.',revRating:'तुमचे रेटिंग',revName:'तुमचे नाव',revStay:'तुम्ही कधी राहिलात? (ऐच्छिक)',phStay:'उदा. डिसें 2026',revBody:'तुमचा अभिप्राय',phBody:'मुक्काम, जेवण, खोल्या आणि ठिकाण याबद्दल काय आवडले?',revSend:'अभिप्राय पाठवा',navRev:'अभिप्राय',capTerrace:'बागेत जेवण',capFields:'शेजारील भातशेती',capCourt:'समोरचे अंगण',capKit:'स्वयंपाकघर',capBath:'बाथरूम',
 bookH:'बुक करा आणि पैसे भरा',bookP:'तुमच्या तारखा निवडा, UPI ने पैसे भरा, नंतर पेमेंट रेफरन्ससह तुमचे बुकिंग आम्हाला व्हॉट्सॲपवर पाठवा. आम्ही व्हॉट्सॲपवर तुमचे बुकिंग निश्चित करू.',
 lCin:'चेक-इन तारीख',lCout:'चेक-आउट तारीख',lGuests:'पाहुणे',lArrive:'पोहोचण्याची वेळ',lName:'तुमचे नाव',lPhone:'मोबाइल नंबर',phPhone:'१० अंकी मोबाइल नंबर',lNote:'आम्हाला काही सांगायचे आहे का? (ऐच्छिक)',
 rateNote:'प्रति रात्र: १–२ पाहुणे ₹1,000 · ३–५ पाहुणे ₹2,000 · ६ किंवा अधिक पाहुणे ₹5,000. पाहुण्यांच्या संख्येनुसार एकूण रक्कम आणि UPI QR कोड बदलतो.',cont:'पेमेंटकडे पुढे जा',
@@ -245,11 +277,11 @@ payHelp:'"UPI ॲपने पैसे भरा" फोनवर चालत�
 locH:'खांडाळे येथे आम्हाला शोधा',locP:'हे फार्महाऊस महाराष्ट्रातील कोकणात, रायगड जिल्ह्यातील अलिबाग तालुक्यातील खांडाळे गावात शेतांमध्ये आहे. निघण्यापूर्वी आम्हाला मेसेज करा, आम्ही तुम्हाला लाइव्ह लोकेशन पिन पाठवू.',
 addr:'घरत फार्महाऊस, १, सिद्धेश्वर रोड,<br>खांडाळे, अलिबाग, रायगड, महाराष्ट्र ४०२२०९',maps:'गूगल मॅप्समध्ये उघडा',pin:'लोकेशन पिन मागवा',
 fAddr:'खांडाळे, अलिबाग, रायगड ४०२२०९',fCall:'कॉल किंवा व्हॉट्सॲप',fUdyam:'नोंदणीकृत सूक्ष्म उद्योग (उद्यम): UDYAM-MH-27-0297336',fShop:'महाराष्ट्र दुकाने व आस्थापना कायद्यांतर्गत नोंदणीकृत'};
-const MSG={en:{choose:'Choose your dates',night:'night',nights:'nights',eDates:'Choose your check-in and check-out dates.',eOrder:'Check-out must be after check-in.',ePast:'Check-in can’t be in the past.',eName:'Add your name.',ePhone:'Add a 10-digit mobile number.',copied:'Copied',copyFail:'Copy manually',qrFail:'QR code could not load. Use the UPI ID below.',taken:'Sorry, some of these dates are already booked. Please choose other dates.',booked:'Already booked',needUtr:'Please enter the UPI reference (UTR) number after paying.',saving:'Saving your booking…',saveFail:'Could not save your booking. Check your internet and try again, or WhatsApp us.',ref:'Your booking reference:'},
-mr:{choose:'तुमच्या तारखा निवडा',night:'रात्र',nights:'रात्री',eDates:'चेक-इन आणि चेक-आउट तारखा निवडा.',eOrder:'चेक-आउट तारीख चेक-इन नंतरची असावी.',ePast:'चेक-इन तारीख आधीची असू शकत नाही.',eName:'तुमचे नाव लिहा.',ePhone:'१० अंकी मोबाइल नंबर लिहा.',copied:'कॉपी झाले',copyFail:'हाताने कॉपी करा',qrFail:'QR कोड लोड झाला नाही. खालील UPI आयडी वापरा.',taken:'माफ करा, यातील काही तारखा आधीच बुक झाल्या आहेत. कृपया दुसऱ्या तारखा निवडा.',booked:'आधीच बुक झालेल्या तारखा',needUtr:'पैसे भरल्यानंतर UPI रेफरन्स (UTR) नंबर लिहा.',saving:'तुमचे बुकिंग सेव्ह होत आहे…',saveFail:'बुकिंग सेव्ह झाले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा, किंवा आम्हाला व्हॉट्सॲप करा.',ref:'तुमचा बुकिंग रेफरन्स:'}};
+const MSG={en:{choose:'Choose your dates',night:'night',nights:'nights',eDates:'Choose your check-in and check-out dates.',eOrder:'Check-out must be after check-in.',ePast:'Check-in can’t be in the past.',eName:'Add your name.',ePhone:'Add a 10-digit mobile number.',copied:'Copied',copyFail:'Copy manually',qrFail:'QR code could not load. Use the UPI ID below.',taken:'Sorry, some of these dates are already booked. Please choose other dates.',booked:'Already booked',needUtr:'Please enter the UPI reference (UTR) number after paying.',saving:'Saving your booking…',saveFail:'Could not save your booking. Check your internet and try again, or WhatsApp us.',ref:'Your booking reference:',rNeed:'Please choose a star rating, enter your name and write at least a few words.',rThanks:'Thank you! Your review will appear after the host checks it.',rFail:'Could not send your review. Please try again.',reviews:'reviews',review:'review'},
+mr:{choose:'तुमच्या तारखा निवडा',night:'रात्र',nights:'रात्री',eDates:'चेक-इन आणि चेक-आउट तारखा निवडा.',eOrder:'चेक-आउट तारीख चेक-इन नंतरची असावी.',ePast:'चेक-इन तारीख आधीची असू शकत नाही.',eName:'तुमचे नाव लिहा.',ePhone:'१० अंकी मोबाइल नंबर लिहा.',copied:'कॉपी झाले',copyFail:'हाताने कॉपी करा',qrFail:'QR कोड लोड झाला नाही. खालील UPI आयडी वापरा.',taken:'माफ करा, यातील काही तारखा आधीच बुक झाल्या आहेत. कृपया दुसऱ्या तारखा निवडा.',booked:'आधीच बुक झालेल्या तारखा',needUtr:'पैसे भरल्यानंतर UPI रेफरन्स (UTR) नंबर लिहा.',saving:'तुमचे बुकिंग सेव्ह होत आहे…',saveFail:'बुकिंग सेव्ह झाले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा, किंवा आम्हाला व्हॉट्सॲप करा.',ref:'तुमचा बुकिंग रेफरन्स:',rNeed:'कृपया स्टार रेटिंग निवडा, नाव लिहा आणि काही शब्द लिहा.',rThanks:'धन्यवाद! यजमानांनी तपासल्यानंतर तुमचा अभिप्राय दिसेल.',rFail:'अभिप्राय पाठवता आला नाही. पुन्हा प्रयत्न करा.',reviews:'अभिप्राय',review:'अभिप्राय'}};
 const SB_URL='https://qyucbtqdtzbglvuyphxj.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5dWNidHFkdHpiZ2x2dXlwaHhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMzExNjMsImV4cCI6MjExMzYwNzE2M30.2Nk47YO3qp0i0ZIpB6glYPei-NuikB6gbM_28FS1b4Y';
 let SB=null;try{SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}})}catch(x){}
-let RANGES=[];
+let RANGES=[],stars=0,REVS=[];
 const $=id=>document.getElementById(id);
 const rate=()=>rateFor(+$('guests').value);
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>{EN[e.dataset.t]??=e.innerHTML});document.querySelectorAll('[data-tp]').forEach(e=>{EN[e.dataset.tp]??=e.placeholder});
@@ -259,7 +291,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;const D=l=='mr'?MR:EN
   document.querySelectorAll('[data-tp]').forEach(e=>{const v=D[e.dataset.tp];if(v!=null)e.placeholder=v});
   $('lang-en').setAttribute('aria-pressed',l=='en');$('lang-mr').setAttribute('aria-pressed',l=='mr');
   try{localStorage.setItem('gf-lang',l)}catch(x){}
-  update();showRanges();if(!$('pay').hidden)$('payamt').textContent=inr(nights()*rate());}
+  update();showRanges();showReviews();if(!$('pay').hidden)$('payamt').textContent=inr(nights()*rate());}
 $('lang-en').addEventListener('click',()=>setLang('en'));$('lang-mr').addEventListener('click',()=>setLang('mr'));
 const pad=n=>String(n).padStart(2,'0');
 const local=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -279,7 +311,7 @@ function update(){
 function upiLink(amt,note){return 'upi://pay?pa='+encodeURIComponent(UPI)+'&pn='+encodeURIComponent(NAME)+'&am='+amt+'.00&cu=INR&tn='+encodeURIComponent(note)}
 function waLink(ref){
   const n=nights(),amt=n*rate();
-  const msg=['New booking request – Gharat Farmhouse','Booking ref: '+(ref||'—'),'Name: '+$('gname').value.trim(),'Mobile: '+$('gphone').value.trim(),'Check-in: '+nice($('cin').value)+($('arrive').value?' (arriving about '+$('arrive').value+')':''),'Check-out: '+nice($('cout').value),'Nights: '+n,'Guests: '+$('guests').value,'Amount paid: '+inr(amt),'UPI reference (UTR): '+($('utr').value.trim()||'—'),'Language: '+(lang=='mr'?'Marathi':'English'),$('gnote').value.trim()?'Note: '+$('gnote').value.trim():''].filter(Boolean).join('\n');
+  const msg=['New booking request – Gharat Farmhouse','Booking ref: '+(ref||'—'),'Receipt: https://yashg2006.github.io/Gharat-Farmhouse/admin.html#'+(ref||''),'Name: '+$('gname').value.trim(),'Mobile: '+$('gphone').value.trim(),'Check-in: '+nice($('cin').value)+($('arrive').value?' (arriving about '+$('arrive').value+')':''),'Check-out: '+nice($('cout').value),'Nights: '+n,'Guests: '+$('guests').value,'Amount paid: '+inr(amt),'UPI reference (UTR): '+($('utr').value.trim()||'—'),'Language: '+(lang=='mr'?'Marathi':'English'),$('gnote').value.trim()?'Note: '+$('gnote').value.trim():''].filter(Boolean).join('\n');
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 }
 const overlaps=()=>{const a=$('cin').value,b=$('cout').value;if(!a||!b)return false;return RANGES.some(r=>a<r.check_out&&r.check_in<b)};
@@ -330,6 +362,26 @@ rail.addEventListener('keydown',e=>{if(e.key=='ArrowRight')step(1);if(e.key=='Ar
 let saved='en';try{saved=localStorage.getItem('gf-lang')||'en'}catch(x){}
 setLang(saved=='mr'?'mr':'en');
 loadRanges();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paint=()=>document.querySelectorAll('#pick button').forEach(b=>{const on=+b.dataset.v<=stars;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+document.querySelectorAll('#pick button').forEach(b=>b.addEventListener('click',()=>{stars=+b.dataset.v;paint()}));
+function showReviews(){
+  if(!REVS.length)return;
+  const M=MSG[lang],avg=REVS.reduce((s,r)=>s+r.rating,0)/REVS.length;
+  $('ravg').innerHTML=avg.toFixed(1)+' <span class="stars">'+'★'.repeat(Math.round(avg))+'</span><small>'+REVS.length+' '+(REVS.length==1?M.review:M.reviews)+'</small>';
+  $('rlist').innerHTML=REVS.map(r=>'<article class="rev"><span class="stars">'+'★'.repeat(r.rating)+'<span style="color:var(--line)">'+'★'.repeat(5-r.rating)+'</span></span><b>'+esc(r.name)+'</b><span class="meta">'+esc(r.stayed||new Date(r.created_at).toLocaleDateString('en-IN',{month:'short',year:'numeric'}))+'</span><p>'+esc(r.body)+'</p></article>').join('');
+}
+async function loadReviews(){if(!SB)return;try{const {data,error}=await SB.rpc('approved_reviews');if(!error&&data){REVS=data;showReviews()}}catch(x){}}
+$('rform').addEventListener('submit',async e=>{
+  e.preventDefault();const M=MSG[lang];$('rerr').className='err';
+  if(!stars||$('rname').value.trim().length<2||$('rbody').value.trim().length<10){$('rerr').textContent=M.rNeed;return}
+  $('rsend').disabled=true;
+  try{const {error}=await SB.rpc('submit_review',{p_name:$('rname').value.trim(),p_rating:stars,p_body:$('rbody').value.trim(),p_stayed:$('rstay').value.trim(),p_lang:lang});if(error)throw error;
+    $('rform').reset();stars=0;paint();$('rerr').className='small';$('rerr').textContent=M.rThanks}
+  catch(x){$('rerr').textContent=M.rFail}
+  $('rsend').disabled=false;
+});
+loadReviews();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
