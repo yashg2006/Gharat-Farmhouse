@@ -154,6 +154,11 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Muk
 .pick{display:flex;gap:4px;margin-top:4px}
 .pick button{font-size:34px;line-height:1;background:none;border:0;cursor:pointer;color:var(--line);padding:2px 4px;min-width:44px;min-height:44px}
 .pick button.on{color:var(--sun)}
+.rphotos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rphotos a{display:block}.rphotos img{width:88px;height:88px;object-fit:cover;border-radius:10px}
+#rprev{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#rprev img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+.filebtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px dashed var(--line);border-radius:10px;cursor:pointer;font-weight:600}
+.filebtn input{position:absolute;width:1px;height:1px;opacity:0}
 </style>
 <section class="band" id="reviews"><div class="wrap">
   <div class="top"><h2 data-t="revH">Guest reviews</h2><div class="avg" id="ravg"></div></div>
@@ -168,6 +173,9 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Muk
     <label for="rname" data-t="revName">Your name</label><input id="rname" autocomplete="name" maxlength="60">
     <label for="rstay" data-t="revStay">When did you stay? (optional)</label><input id="rstay" maxlength="20" data-tp="phStay" placeholder="e.g. Dec 2026">
     <label for="rbody" data-t="revBody">Your review</label><textarea id="rbody" rows="4" maxlength="1000" data-tp="phBody" placeholder="What did you like about the stay, food, rooms and location?"></textarea>
+    <label data-t="revPhotos">Add photos (optional, up to 3)</label>
+    <label class="filebtn"><input type="file" id="rfiles" accept="image/*" multiple><span data-t="revChoose">Choose photos</span></label>
+    <div id="rprev"></div>
     <p class="err" id="rerr" role="alert"></p>
     <button class="btn sun" type="submit" id="rsend" data-t="revSend">Submit review</button>
   </form>
@@ -267,7 +275,7 @@ perNight:'प्रति रात्र, पासून',heroBook:'तार�
 stayH:'संपूर्ण जागा फक्त तुमची',stayP:'घरत फार्महाऊसमध्ये एका वेळी एकच बुकिंग घेतले जाते: जोडपे, छोटे कुटुंब किंवा मित्रमंडळींना खोली, स्वयंपाकघर आणि हॉल पूर्णपणे स्वतःसाठी मिळतात. चेक-इन आणि चेक-आउटची वेळ लवचिक आहे, त्यामुळे तुम्ही कधी पोहोचणार ते आम्हाला कळवा.',
 roomH:'खोली',roomP:'दोन सिंगल बेड, एअर कंडिशनर, सीलिंग फॅन आणि मसाज चेअर.',kitH:'स्वयंपाकघर',kitP:'स्वतःचे जेवण बनवा: गॅस शेगडी, सिंक, ओटा आणि साठवणीची जागा.',bathH:'बाथरूम',bathP:'खोलीला जोडलेले, मार्बल टाइल्सचे बाथरूम, हँड शॉवरसह.',
 f1:'एसी खोली',f2:'खाजगी स्वयंपाकघर',f3:'हॉल',f4:'बागेत जेवणाची सोय',f5:'भातशेतीचे दृश्य',f6:'मोकळे अंगण',f7:'लवचिक चेक-इन व चेक-आउट',
-capGate:'मुख्य गेट',gateCap:'"घरत फार्महाऊस" फलक असलेला हा गेट शोधा.',revH:'पाहुण्यांचे अभिप्राय',revNone:'अजून अभिप्राय नाहीत. आमच्याकडे राहिला आहात? पहिला अभिप्राय तुम्हीच लिहा.',revFormH:'अभिप्राय लिहा',revFormP:'घरत फार्महाऊसमध्ये राहिला आहात? इतर पाहुण्यांना तुमचा अनुभव सांगा. यजमानांनी तपासल्यानंतर अभिप्राय दिसतो.',revRating:'तुमचे रेटिंग',revName:'तुमचे नाव',revStay:'तुम्ही कधी राहिलात? (ऐच्छिक)',phStay:'उदा. डिसें 2026',revBody:'तुमचा अभिप्राय',phBody:'मुक्काम, जेवण, खोल्या आणि ठिकाण याबद्दल काय आवडले?',revSend:'अभिप्राय पाठवा',navRev:'अभिप्राय',capTerrace:'बागेत जेवण',capFields:'शेजारील भातशेती',capCourt:'समोरचे अंगण',capKit:'स्वयंपाकघर',capBath:'बाथरूम',
+capGate:'मुख्य गेट',gateCap:'"घरत फार्महाऊस" फलक असलेला हा गेट शोधा.',revH:'पाहुण्यांचे अभिप्राय',revNone:'अजून अभिप्राय नाहीत. आमच्याकडे राहिला आहात? पहिला अभिप्राय तुम्हीच लिहा.',revFormH:'अभिप्राय लिहा',revFormP:'घरत फार्महाऊसमध्ये राहिला आहात? इतर पाहुण्यांना तुमचा अनुभव सांगा. यजमानांनी तपासल्यानंतर अभिप्राय दिसतो.',revRating:'तुमचे रेटिंग',revName:'तुमचे नाव',revStay:'तुम्ही कधी राहिलात? (ऐच्छिक)',phStay:'उदा. डिसें 2026',revBody:'तुमचा अभिप्राय',phBody:'मुक्काम, जेवण, खोल्या आणि ठिकाण याबद्दल काय आवडले?',revSend:'अभिप्राय पाठवा',revPhotos:'फोटो जोडा (ऐच्छिक, जास्तीत जास्त ३)',revChoose:'फोटो निवडा',navRev:'अभिप्राय',capTerrace:'बागेत जेवण',capFields:'शेजारील भातशेती',capCourt:'समोरचे अंगण',capKit:'स्वयंपाकघर',capBath:'बाथरूम',
 bookH:'बुक करा आणि पैसे भरा',bookP:'तुमच्या तारखा निवडा, UPI ने पैसे भरा, नंतर पेमेंट रेफरन्ससह तुमचे बुकिंग आम्हाला व्हॉट्सॲपवर पाठवा. आम्ही व्हॉट्सॲपवर तुमचे बुकिंग निश्चित करू.',
 lCin:'चेक-इन तारीख',lCout:'चेक-आउट तारीख',lGuests:'पाहुणे',lArrive:'पोहोचण्याची वेळ',lName:'तुमचे नाव',lPhone:'मोबाइल नंबर',phPhone:'१० अंकी मोबाइल नंबर',lNote:'आम्हाला काही सांगायचे आहे का? (ऐच्छिक)',
 rateNote:'प्रति रात्र: १–२ पाहुणे ₹1,000 · ३–५ पाहुणे ₹2,000 · ६ किंवा अधिक पाहुणे ₹5,000. पाहुण्यांच्या संख्येनुसार एकूण रक्कम आणि UPI QR कोड बदलतो.',cont:'पेमेंटकडे पुढे जा',
@@ -277,8 +285,8 @@ payHelp:'"UPI ॲपने पैसे भरा" फोनवर चालत�
 locH:'खांडाळे येथे आम्हाला शोधा',locP:'हे फार्महाऊस महाराष्ट्रातील कोकणात, रायगड जिल्ह्यातील अलिबाग तालुक्यातील खांडाळे गावात शेतांमध्ये आहे. निघण्यापूर्वी आम्हाला मेसेज करा, आम्ही तुम्हाला लाइव्ह लोकेशन पिन पाठवू.',
 addr:'घरत फार्महाऊस, १, सिद्धेश्वर रोड,<br>खांडाळे, अलिबाग, रायगड, महाराष्ट्र ४०२२०९',maps:'गूगल मॅप्समध्ये उघडा',pin:'लोकेशन पिन मागवा',
 fAddr:'खांडाळे, अलिबाग, रायगड ४०२२०९',fCall:'कॉल किंवा व्हॉट्सॲप',fUdyam:'नोंदणीकृत सूक्ष्म उद्योग (उद्यम): UDYAM-MH-27-0297336',fShop:'महाराष्ट्र दुकाने व आस्थापना कायद्यांतर्गत नोंदणीकृत'};
-const MSG={en:{choose:'Choose your dates',night:'night',nights:'nights',eDates:'Choose your check-in and check-out dates.',eOrder:'Check-out must be after check-in.',ePast:'Check-in can’t be in the past.',eName:'Add your name.',ePhone:'Add a 10-digit mobile number.',copied:'Copied',copyFail:'Copy manually',qrFail:'QR code could not load. Use the UPI ID below.',taken:'Sorry, some of these dates are already booked. Please choose other dates.',booked:'Already booked',needUtr:'Please enter the UPI reference (UTR) number after paying.',saving:'Saving your booking…',saveFail:'Could not save your booking. Check your internet and try again, or WhatsApp us.',ref:'Your booking reference:',rNeed:'Please choose a star rating, enter your name and write at least a few words.',rThanks:'Thank you! Your review will appear after the host checks it.',rFail:'Could not send your review. Please try again.',reviews:'reviews',review:'review'},
-mr:{choose:'तुमच्या तारखा निवडा',night:'रात्र',nights:'रात्री',eDates:'चेक-इन आणि चेक-आउट तारखा निवडा.',eOrder:'चेक-आउट तारीख चेक-इन नंतरची असावी.',ePast:'चेक-इन तारीख आधीची असू शकत नाही.',eName:'तुमचे नाव लिहा.',ePhone:'१० अंकी मोबाइल नंबर लिहा.',copied:'कॉपी झाले',copyFail:'हाताने कॉपी करा',qrFail:'QR कोड लोड झाला नाही. खालील UPI आयडी वापरा.',taken:'माफ करा, यातील काही तारखा आधीच बुक झाल्या आहेत. कृपया दुसऱ्या तारखा निवडा.',booked:'आधीच बुक झालेल्या तारखा',needUtr:'पैसे भरल्यानंतर UPI रेफरन्स (UTR) नंबर लिहा.',saving:'तुमचे बुकिंग सेव्ह होत आहे…',saveFail:'बुकिंग सेव्ह झाले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा, किंवा आम्हाला व्हॉट्सॲप करा.',ref:'तुमचा बुकिंग रेफरन्स:',rNeed:'कृपया स्टार रेटिंग निवडा, नाव लिहा आणि काही शब्द लिहा.',rThanks:'धन्यवाद! यजमानांनी तपासल्यानंतर तुमचा अभिप्राय दिसेल.',rFail:'अभिप्राय पाठवता आला नाही. पुन्हा प्रयत्न करा.',reviews:'अभिप्राय',review:'अभिप्राय'}};
+const MSG={en:{choose:'Choose your dates',night:'night',nights:'nights',eDates:'Choose your check-in and check-out dates.',eOrder:'Check-out must be after check-in.',ePast:'Check-in can’t be in the past.',eName:'Add your name.',ePhone:'Add a 10-digit mobile number.',copied:'Copied',copyFail:'Copy manually',qrFail:'QR code could not load. Use the UPI ID below.',taken:'Sorry, some of these dates are already booked. Please choose other dates.',booked:'Already booked',needUtr:'Please enter the UPI reference (UTR) number after paying.',saving:'Saving your booking…',saveFail:'Could not save your booking. Check your internet and try again, or WhatsApp us.',ref:'Your booking reference:',rNeed:'Please choose a star rating, enter your name and write at least a few words.',rThanks:'Thank you! Your review will appear after the host checks it.',rFail:'Could not send your review. Please try again.',rMax:'You can add up to 3 photos.',rUp:'Uploading photos…',reviews:'reviews',review:'review'},
+mr:{choose:'तुमच्या तारखा निवडा',night:'रात्र',nights:'रात्री',eDates:'चेक-इन आणि चेक-आउट तारखा निवडा.',eOrder:'चेक-आउट तारीख चेक-इन नंतरची असावी.',ePast:'चेक-इन तारीख आधीची असू शकत नाही.',eName:'तुमचे नाव लिहा.',ePhone:'१० अंकी मोबाइल नंबर लिहा.',copied:'कॉपी झाले',copyFail:'हाताने कॉपी करा',qrFail:'QR कोड लोड झाला नाही. खालील UPI आयडी वापरा.',taken:'माफ करा, यातील काही तारखा आधीच बुक झाल्या आहेत. कृपया दुसऱ्या तारखा निवडा.',booked:'आधीच बुक झालेल्या तारखा',needUtr:'पैसे भरल्यानंतर UPI रेफरन्स (UTR) नंबर लिहा.',saving:'तुमचे बुकिंग सेव्ह होत आहे…',saveFail:'बुकिंग सेव्ह झाले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा, किंवा आम्हाला व्हॉट्सॲप करा.',ref:'तुमचा बुकिंग रेफरन्स:',rNeed:'कृपया स्टार रेटिंग निवडा, नाव लिहा आणि काही शब्द लिहा.',rThanks:'धन्यवाद! यजमानांनी तपासल्यानंतर तुमचा अभिप्राय दिसेल.',rFail:'अभिप्राय पाठवता आला नाही. पुन्हा प्रयत्न करा.',rMax:'जास्तीत जास्त ३ फोटो जोडता येतात.',rUp:'फोटो अपलोड होत आहेत…',reviews:'अभिप्राय',review:'अभिप्राय'}};
 const SB_URL='https://qyucbtqdtzbglvuyphxj.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5dWNidHFkdHpiZ2x2dXlwaHhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMzExNjMsImV4cCI6MjExMzYwNzE2M30.2Nk47YO3qp0i0ZIpB6glYPei-NuikB6gbM_28FS1b4Y';
 let SB=null;try{SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}})}catch(x){}
 let RANGES=[],stars=0,REVS=[];
@@ -369,16 +377,27 @@ function showReviews(){
   if(!REVS.length)return;
   const M=MSG[lang],avg=REVS.reduce((s,r)=>s+r.rating,0)/REVS.length;
   $('ravg').innerHTML=avg.toFixed(1)+' <span class="stars">'+'★'.repeat(Math.round(avg))+'</span><small>'+REVS.length+' '+(REVS.length==1?M.review:M.reviews)+'</small>';
-  $('rlist').innerHTML=REVS.map(r=>'<article class="rev"><span class="stars">'+'★'.repeat(r.rating)+'<span style="color:var(--line)">'+'★'.repeat(5-r.rating)+'</span></span><b>'+esc(r.name)+'</b><span class="meta">'+esc(r.stayed||new Date(r.created_at).toLocaleDateString('en-IN',{month:'short',year:'numeric'}))+'</span><p>'+esc(r.body)+'</p></article>').join('');
+  $('rlist').innerHTML=REVS.map(r=>'<article class="rev"><span class="stars">'+'★'.repeat(r.rating)+'<span style="color:var(--line)">'+'★'.repeat(5-r.rating)+'</span></span><b>'+esc(r.name)+'</b><span class="meta">'+esc(r.stayed||new Date(r.created_at).toLocaleDateString('en-IN',{month:'short',year:'numeric'}))+'</span><p>'+esc(r.body)+'</p>'+((r.photos||[]).length?'<div class="rphotos">'+r.photos.map(p=>{const u=PHOTO_BASE+encodeURI(p);return '<a href="'+u+'"><img src="'+u+'" alt="Photo by '+esc(r.name)+'" loading="lazy"></a>'}).join('')+'</div>':'')+'</article>').join('');
 }
 async function loadReviews(){if(!SB)return;try{const {data,error}=await SB.rpc('approved_reviews');if(!error&&data){REVS=data;showReviews()}}catch(x){}}
+const PHOTO_BASE=SB_URL+'/storage/v1/object/public/review-photos/';
+let rfiles=[];
+$('rfiles').addEventListener('change',()=>{const M=MSG[lang];const f=[...$('rfiles').files].filter(x=>x.type.startsWith('image/'));
+  $('rerr').className='err';$('rerr').textContent=f.length>3?M.rMax:'';rfiles=f.slice(0,3);
+  $('rprev').innerHTML='';rfiles.forEach(x=>{const i=document.createElement('img');i.alt='';i.src=URL.createObjectURL(x);$('rprev').appendChild(i)})});
+function toJpeg(file){return new Promise((ok,bad)=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1280/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):bad(new Error('convert')),'image/jpeg',0.82);URL.revokeObjectURL(img.src)};img.onerror=()=>bad(new Error('read'));img.src=URL.createObjectURL(file)})}
 $('rform').addEventListener('submit',async e=>{
   e.preventDefault();const M=MSG[lang];$('rerr').className='err';
   if(!stars||$('rname').value.trim().length<2||$('rbody').value.trim().length<10){$('rerr').textContent=M.rNeed;return}
   $('rsend').disabled=true;
-  try{const {error}=await SB.rpc('submit_review',{p_name:$('rname').value.trim(),p_rating:stars,p_body:$('rbody').value.trim(),p_stayed:$('rstay').value.trim(),p_lang:lang});if(error)throw error;
-    $('rform').reset();stars=0;paint();$('rerr').className='small';$('rerr').textContent=M.rThanks}
-  catch(x){$('rerr').textContent=M.rFail}
+  try{
+    const paths=[];
+    if(rfiles.length){$('rerr').className='small';$('rerr').textContent=M.rUp;const dir=crypto.randomUUID();
+      for(let i=0;i<rfiles.length;i++){const blob=await toJpeg(rfiles[i]);const path=dir+'/'+i+'.jpg';
+        const {error}=await SB.storage.from('review-photos').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw error;paths.push(path)}}
+    const {error}=await SB.rpc('submit_review',{p_name:$('rname').value.trim(),p_rating:stars,p_body:$('rbody').value.trim(),p_stayed:$('rstay').value.trim(),p_lang:lang,p_photos:paths});if(error)throw error;
+    $('rform').reset();stars=0;paint();rfiles=[];$('rprev').innerHTML='';$('rerr').className='small';$('rerr').textContent=M.rThanks}
+  catch(x){$('rerr').className='err';$('rerr').textContent=M.rFail}
   $('rsend').disabled=false;
 });
 loadReviews();

@@ -33,6 +33,7 @@ input{width:100%;min-height:48px;padding:10px 14px;font:16px Mukta,sans-serif;bo
 .soft{color:var(--soft)}
 .card.hl{outline:3px solid var(--sun)}
 .stars{color:var(--sun);letter-spacing:2px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img{width:110px;height:110px;object-fit:cover;border-radius:10px}
 .ask{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
 </style>
 </head>
@@ -207,14 +208,16 @@ function renderReviews(){
     <h3>${esc(v.name)} <span class="stars">${'★'.repeat(v.rating)}</span> <span class="tag">${esc(v.status)}</span></h3>
     <p class="soft">${esc(v.stayed||'')} · sent ${esc(new Date(v.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}))}${v.lang==='mr'?' · Marathi':''}</p>
     <p style="white-space:pre-line">${esc(v.body)}</p>
+    ${(v.photos||[]).length?`<div class="thumbs">${v.photos.map(p=>`<a href="${SB_URL}/storage/v1/object/public/review-photos/${encodeURI(p)}"><img src="${SB_URL}/storage/v1/object/public/review-photos/${encodeURI(p)}" alt="Review photo" loading="lazy"></a>`).join('')}</div>`:''}
     <div class="row">${v.status!=='approved'?'<button class="btn go" data-r="approved">Approve – show on website</button>':''}${v.status!=='rejected'?`<button class="btn ghost" data-r="rejected">${v.status==='approved'?'Hide from website':'Reject'}</button>`:''}</div>
   </article>`).join('');
 }
 $('list').addEventListener('click',async e=>{
   const b=e.target.closest('button[data-r]');if(!b)return;
   const id=b.closest('[data-rid]').dataset.rid;b.disabled=true;
-  const {data,error}=await SB.from('reviews').update({status:b.dataset.r}).eq('id',id).select().single();
+  const {data,error}=await SB.from('reviews').update({status:b.dataset.r,...(b.dataset.r==='rejected'?{photos:[]}:{})}).eq('id',id).select().single();
   if(error){b.disabled=false;alertBox(b,error.message);return}
+  const old=revs.find(v=>v.id===id);if(b.dataset.r==='rejected'&&(old.photos||[]).length){await SB.storage.from('review-photos').remove(old.photos)}
   Object.assign(revs.find(v=>v.id===id),data);render();
 });
 function alertBox(el,t){const p=document.createElement('p');p.className='msg err';p.textContent='Could not update: '+t;el.closest('.card').appendChild(p)}
